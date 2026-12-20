@@ -7,7 +7,15 @@ import { AdminHomePage } from '../pages/AdminHomePage';
 import { CounterHomePage } from '../pages/CounterHomePage';
 import { DoctorHomePage } from '../pages/DoctorHomePage';
 import { LoginPage } from '../pages/LoginPage';
+import { PatientAppointmentConfirmPage } from '../pages/PatientAppointmentConfirmPage';
+import { PatientAppointmentResultPage } from '../pages/PatientAppointmentResultPage';
+import { PatientAppointmentsPage } from '../pages/PatientAppointmentsPage';
 import { PatientHomePage } from '../pages/PatientHomePage';
+import { PatientNotificationsPage } from '../pages/PatientNotificationsPage';
+import { PatientProfilePage } from '../pages/PatientProfilePage';
+import { PatientQueuePage } from '../pages/PatientQueuePage';
+import { PatientRecordsPage } from '../pages/PatientRecordsPage';
+import { PatientSchedulesPage } from '../pages/PatientSchedulesPage';
 import { getRoleHomePath } from './rolePaths';
 
 function HomeRedirect() {
@@ -55,6 +63,38 @@ export const router = createBrowserRouter([
       {
         index: true,
         element: <PatientHomePage />,
+      },
+      {
+        path: 'schedules',
+        element: <PatientSchedulesPage />,
+      },
+      {
+        path: 'appointments',
+        element: <PatientAppointmentsPage />,
+      },
+      {
+        path: 'appointments/confirm',
+        element: <PatientAppointmentConfirmPage />,
+      },
+      {
+        path: 'appointments/result',
+        element: <PatientAppointmentResultPage />,
+      },
+      {
+        path: 'queue',
+        element: <PatientQueuePage />,
+      },
+      {
+        path: 'records',
+        element: <PatientRecordsPage />,
+      },
+      {
+        path: 'notifications',
+        element: <PatientNotificationsPage />,
+      },
+      {
+        path: 'profile',
+        element: <PatientProfilePage />,
       },
     ],
   },
