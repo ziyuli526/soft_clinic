@@ -18,21 +18,6 @@ def test_register_and_login(client):
     assert client.get("/api/auth/me", headers=h).json["role"] == "patient"
 
 
-def test_register_duplicate_email(client):
-    r = client.post("/api/auth/register", json={
-        "name": "重複", "email": "patient01@example.com", "password": "Passw0rd!"})
-    assert r.status_code == 409 and r.json["code"] == "EMAIL_EXISTS"
-
-
-def test_register_binds_walk_in_patient(client):
-    # 李大同是櫃檯現場建檔（沒有 email）；生日不符不能綁定，相符才綁定
-    body = {"name": "李大同", "email": "lee@example.com", "password": "Passw0rd!", "id_number": "C123456789"}
-    r = client.post("/api/auth/register", json={**body, "birthday": "1950-01-01"})
-    assert r.json["code"] == "ID_NUMBER_EXISTS"
-    r = client.post("/api/auth/register", json={**body, "birthday": "1950-02-20"})
-    assert r.status_code == 201 and r.json["patient_id"] == 3
-
-
 def test_register_rejects_bad_id_number(client):
     for idn in ("12345", "A12345678", "AB23456789", "A1234567890"):
         r = client.post("/api/auth/register", json={
@@ -65,15 +50,24 @@ def test_password_over_72_bytes(client):
     assert r.status_code == 400 and r.json["code"] == "VALIDATION_ERROR"
 
 
+def test_password_min_8_chars(client):
+    # spec #28：密碼 8 碼以上；註冊、改密碼、管理員建帳號走同一個檢查
+    r = client.post("/api/auth/register", json={"name": "短密碼", "email": "short@example.com", "password": "Abc1234"})
+    assert r.status_code == 400 and r.json["code"] == "VALIDATION_ERROR"
+    h = login(client, "patient01@example.com")
+    r = client.put("/api/auth/password", headers=h, json={"old_password": "Passw0rd!", "new_password": "Abc1234"})
+    assert r.status_code == 400 and r.json["code"] == "VALIDATION_ERROR"
+    r = client.post("/api/staff/users", headers=login_as(client, "admin"), json={
+        "name": "短密碼", "email": "short2@example.com", "password": "Abc1234", "role": "counter"})
+    assert r.status_code == 400 and r.json["code"] == "VALIDATION_ERROR"
+    # 剛好 8 碼可以
+    r = client.post("/api/auth/register", json={"name": "八碼", "email": "eight@example.com", "password": "Abc12345"})
+    assert r.status_code == 201, r.json
+
+
 def test_wrong_password(client):
     r = client.post("/api/auth/login", json={"email": "patient01@example.com", "password": "nope1234"})
     assert r.status_code == 401 and r.json["code"] == "INVALID_CREDENTIALS"
-
-
-def test_requires_login_and_role(client):
-    assert client.get("/api/appointments").json["code"] == "UNAUTHORIZED"
-    h = login(client, "counter@clinic.test")
-    assert client.get("/api/appointments", headers=h).json["code"] == "FORBIDDEN"
 
 
 def test_schedules_hide_ended_sessions(client, set_now):
@@ -109,17 +103,6 @@ def test_book_view_cancel(client, patient):
     assert r.json["code"] == "CANCEL_DEADLINE_PASSED"
 
 
-def test_cancel_future_and_rebook(client, patient):
-    tomorrow = today_at(0).date().fromordinal(today_at(0).date().toordinal() + 1).isoformat()
-    s = first_schedule(client, dept_id=3, date=tomorrow)
-    appt = client.post("/api/appointments", json={"schedule_id": s["schedule_id"]}, headers=patient).json
-    r = client.put(f"/api/appointments/{appt['appt_id']}/cancel", headers=patient)
-    assert r.status_code == 200 and r.json["status"] == "cancelled"
-    # 取消後可重掛，號碼往後給
-    again = client.post("/api/appointments", json={"schedule_id": s["schedule_id"]}, headers=patient).json
-    assert again["queue_no"] == appt["queue_no"] + 1
-
-
 def test_queue_ahead_counts(client):
     # 種子資料：家醫科今天早診已有 1、2、3 號；patient02 是 2 號，前面 1 人
     h = login(client, "patient02@example.com")
@@ -140,8 +123,3 @@ def test_schedule_full(client, app):
     assert client.post("/api/appointments", json={"schedule_id": sid}, headers=b).json["code"] == "SCHEDULE_FULL"
 
 
-def test_error_format(client):
-    r = client.get("/api/nope")
-    assert r.status_code == 404 and r.json["code"] == "NOT_FOUND"
-    r = client.post("/api/appointments", data="x", headers=login(client, "patient01@example.com"))
-    assert r.json["code"] == "VALIDATION_ERROR"

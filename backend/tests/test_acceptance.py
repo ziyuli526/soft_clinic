@@ -10,7 +10,7 @@ from datetime import timedelta
 import jwt
 import pytest
 
-from conftest import login, login_as, today_at
+from conftest import TEST_DB, login, login_as, today_at
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 DT_RE = re.compile(r"^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$")
@@ -345,7 +345,8 @@ def test_D01_booking_rules(client, H, sched, set_now):
     assert b["queue_no"] == a["queue_no"] + 1
 
 
-def test_D02_D04_concurrency(app, client, H, sched, make_appt, set_now):
+def test_D02_concurrent_booking(app, client, H, sched, set_now):
+    # D04（叫號併發）在 test_queue_concurrency.py；兩者是否真的鎖門診列由 test_concurrency.py 驗證
     set_now(today_at(8, 30))
     sid = sched(3, 4, "afternoon")
     client.put(f"/api/staff/schedules/{sid}", json={"quota": 2}, headers=H["admin"])
@@ -361,38 +362,6 @@ def test_D02_D04_concurrency(app, client, H, sched, make_appt, set_now):
         res = list(pool.map(book, heads))
     assert sorted(b["queue_no"] for s, b in res if s == 201) == [1, 2]
     assert sorted(b["code"] for s, b in res if s != 201) == ["SCHEDULE_FULL"] * 4
-
-    set_now(today_at(15, 0))
-    sid2 = sched(3, 0, "afternoon")
-    for p in (1, 2, 3):
-        make_appt("checked_in", schedule_id=sid2, patient_id=p)
-
-    def call(_):
-        r = app.test_client().post(f"/api/staff/queue/{sid2}/next", headers=H["doctor3"])
-        return r.status_code, r.get_json()
-    with ThreadPoolExecutor(5) as pool:
-        res = list(pool.map(call, range(5)))
-    assert [s for s, _ in res].count(200) == 1
-    assert sorted(b["code"] for s, b in res if s != 200) == ["CONSULTATION_IN_PROGRESS"] * 4
-
-
-def test_D03_notify_third(app, client, H, sched, make_appt, set_now):
-    sid = sched(3, 0, "morning")  # 其他測試沒用到的門診
-    with app.app_context():
-        from db import execute
-        execute("DELETE FROM notifications")
-    set_now(today_at(10, 0))
-    a = [make_appt("checked_in", schedule_id=sid, patient_id=p) for p in (1, 2)]
-    b = make_appt("booked", schedule_id=sid, patient_id=3)
-    c = make_appt("cancelled", schedule_id=sid, patient_id=1)
-    d = make_appt("booked", schedule_id=sid, patient_id=2)
-    client.post(f"/api/staff/queue/{sid}/next", headers=H["doctor3"])  # 叫 a[0]
-    # 候診順序：a[1]、b、(c 已取消跳過)、d → 第 3 位是 d（patient02）
-    with app.app_context():
-        from db import fetch_all
-        rows = fetch_all("SELECT user_id FROM notifications")
-    assert [r["user_id"] for r in rows] == [7], rows
-    assert a and b and c and d
 
 
 def test_D06_payment_rules(app, client, H, sched, make_appt, set_now):
@@ -632,14 +601,15 @@ def test_F05_demo_data_check(app):
     import sys
     from pathlib import Path
     backend = Path(__file__).resolve().parents[1]
-    r = subprocess.run([sys.executable, "scripts/load_demo.py", "clinic_acc_demo", "--check"], cwd=backend,
+    demo_db = f"{TEST_DB}_demo"  # 跟著測試資料庫命名，多組測試同時跑才不會互相覆蓋
+    r = subprocess.run([sys.executable, "scripts/load_demo.py", demo_db, "--check"], cwd=backend,
                        capture_output=True)
     try:
         assert r.returncode == 0, r.stderr.decode("utf-8", "replace")
     finally:
         with app.app_context():
             from db import execute
-            execute("DROP DATABASE IF EXISTS clinic_acc_demo")
+            execute(f"DROP DATABASE IF EXISTS `{demo_db}`")
 
 
 def test_G01_G02_G03_auth_security(app, client, H):

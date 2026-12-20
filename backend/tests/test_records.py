@@ -151,8 +151,10 @@ def test_create_record_with_prescriptions_after_paid(app, client, make_appt, sch
     _exec(app, "UPDATE payments SET status = 'paid', method = 'card', paid_at = %s WHERE appt_id = %s", (today_at(11, 0), appt))
     r = client.post("/api/staff/records", headers=h, json={"appt_id": appt, "diagnosis": "x", "prescriptions": RX})
     assert r.status_code == 409 and r.json["code"] == "ALREADY_PAID"
-    # 只補診斷、不開藥仍可以
+    # 只補診斷、不開藥仍可以；已繳金額不會被重算（例如之後掛號費調整過）
+    _exec(app, "UPDATE payments SET amount = 120 WHERE appt_id = %s", (appt,))
     assert client.post("/api/staff/records", headers=h, json={"appt_id": appt, "diagnosis": "x"}).status_code == 201
+    assert _amount(app, appt) == Decimal("120.00")
 
 
 def test_patient_reads_own_records(app, client, make_appt, sched):

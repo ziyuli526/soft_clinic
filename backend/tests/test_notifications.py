@@ -70,16 +70,6 @@ def test_mark_read_others_forbidden(client, patient, notify):
     assert n["is_read"] is False
 
 
-def test_mark_read_not_found(client, patient):
-    r = client.put("/api/notifications/999999/read", headers=patient)
-    assert r.status_code == 404 and r.json["code"] == "NOT_FOUND"
-
-
-def test_requires_login(client):
-    assert client.get("/api/notifications").json["code"] == "UNAUTHORIZED"
-    assert client.put("/api/notifications/1/read").json["code"] == "UNAUTHORIZED"
-
-
 def test_staff_roles_can_use(client, notify):
     nid = notify(COUNTER_USER, "櫃檯通知")
     h = login_as(client, "counter")

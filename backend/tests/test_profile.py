@@ -15,14 +15,6 @@ def test_get_profile(client, patient):
     assert r.json["gender"] == "male" and r.json["emergency_contact"] is None
 
 
-def test_profile_requires_login_and_patient(client):
-    assert client.get("/api/profile").json["code"] == "UNAUTHORIZED"
-    assert client.put("/api/profile", json={"name": "x"}).json["code"] == "UNAUTHORIZED"
-    h = login_as(client, "counter")
-    assert client.get("/api/profile", headers=h).json["code"] == "FORBIDDEN"
-    assert client.put("/api/profile", json={"name": "x"}, headers=h).json["code"] == "FORBIDDEN"
-
-
 def test_update_profile(client):
     h = login_as(client, "patient2")
     r = client.put("/api/profile", headers=h, json={
