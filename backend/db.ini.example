@@ -1,0 +1,19 @@
+; 複製成 db.ini 後依自己的環境修改。db.ini 不進版控。
+[mysql]
+host = 127.0.0.1
+port = 3306
+user = root
+password =
+database = clinic
+
+[app]
+; 正式環境改成隨機長字串（deploy/setup_ec2.sh 會自動產生並寫入）
+jwt_secret = dev-secret-change-me-in-production-0000
+token_days = 7
+; 反向代理層數，用來還原使用者 IP（登入失敗節流）。本機直連為 0；正式環境 CloudFront → nginx 為 2
+proxy_hops = 0
+; 掛號費（元）
+registration_fee = 150
+; 開發用：固定「現在時間」，方便晚上測試當日門診。正式環境留空。
+; 例：fake_now = 2026-12-22 09:30:00   也可只寫時間 09:30 表示「今天 09:30」
+fake_now =

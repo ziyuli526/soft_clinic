@@ -1,0 +1,569 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<architect-project version="1.0" appversion="1.0.9">
+ <project-name>clinic_registration</project-name>
+ <print-settings numCopies="1" zoom="1.0" pageNumbersPrinted="true" orientation="1" paperWidth="612.0" paperHeight="792.0" leftBorder="50.0" rightBorder="50.0" topBorder="50.0" bottomBorder="50.0" />
+ <project-data-sources>
+  <data-source id="DS0">
+   <property key="Logical" value="PlayPen Database" />
+  </data-source>
+ </project-data-sources>
+ <source-databases>
+ </source-databases>
+ <target-database id="ppdb" dbcs-ref="DS0">
+  <table id="TAB170" populated="true" UUID="831c2808-a4b8-4c3d-9ec0-0b04e7745af3" name="appointments" objectType="TABLE" physicalName="appointments" >
+   <remarks></remarks>
+   <folder id="FOLTAB1701" populated="true" name="Columns" physicalName="Columns" type="1">
+    <column id="COL171" populated="true" UUID="55b653b3-c6f1-4048-bb32-d020ce60bd65" autoIncrement="true" defaultValue="" name="appt_id" nullable="0" physicalName="appt_id" precision="0" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="INT UNSIGNED" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks></remarks>
+    </column>
+    <column id="COL172" populated="true" UUID="e954a5b2-de6e-4478-a802-0b88ae357db9" autoIncrement="false" defaultValue="" name="patient_id" nullable="0" physicalName="patient_id" precision="0" referenceCount="2" scale="0" sourceDataTypeName="INT UNSIGNED" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks></remarks>
+    </column>
+    <column id="COL173" populated="true" UUID="9b797798-8bdf-43ee-a19a-bd6f7acbd25d" autoIncrement="false" defaultValue="" name="schedule_id" nullable="0" physicalName="schedule_id" precision="0" referenceCount="2" scale="0" sourceDataTypeName="INT UNSIGNED" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks></remarks>
+    </column>
+    <column id="COL174" populated="true" UUID="a742c635-e1b1-4933-8291-f87d11f9446d" autoIncrement="false" defaultValue="" name="queue_no" nullable="0" physicalName="queue_no" precision="0" referenceCount="1" scale="0" sourceDataTypeName="INT UNSIGNED" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks></remarks>
+    </column>
+    <column id="COL175" populated="true" UUID="7ab72fa6-5b92-40dd-87c7-f2e3ba6bbb35" autoIncrement="false" defaultValue="&apos;booked&apos;" name="status" nullable="0" physicalName="status" precision="20" referenceCount="1" scale="0" sourceDataTypeName="VARCHAR" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks></remarks>
+    </column>
+    <column id="COL402" populated="true" UUID="354f3b8c-71d3-4c40-8793-e4864eee2f15" autoIncrement="false" defaultValue="'online'" name="source" nullable="0" physicalName="source" precision="20" referenceCount="1" scale="0" sourceDataTypeName="VARCHAR" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks>online / counter</remarks>
+    </column>
+    <column id="COL176" populated="true" UUID="83208a25-0793-4b19-9b15-ed7de21d4357" autoIncrement="false" defaultValue="current_timestamp()" name="created_at" nullable="0" physicalName="created_at" precision="0" referenceCount="1" scale="0" sourceDataTypeName="DATETIME" type="93" userDefinedTypeUUID="6497d8de-0e00-40d6-a42e-e2adca83be64" >
+     <remarks></remarks>
+    </column>
+    <column id="COL177" populated="true" UUID="e1978746-73d3-4c1a-a288-61c04ca7ba91" autoIncrement="false" defaultValue="NULL" name="checked_in_at" nullable="1" physicalName="checked_in_at" precision="0" referenceCount="1" scale="0" sourceDataTypeName="DATETIME" type="93" userDefinedTypeUUID="6497d8de-0e00-40d6-a42e-e2adca83be64" >
+     <remarks></remarks>
+    </column>
+    <column id="COL403" populated="true" UUID="07268ab6-002b-450f-9647-438bf5c6a07e" autoIncrement="false" defaultValue="NULL" name="called_at" nullable="1" physicalName="called_at" precision="0" referenceCount="1" scale="0" sourceDataTypeName="DATETIME" type="93" userDefinedTypeUUID="6497d8de-0e00-40d6-a42e-e2adca83be64" >
+     <remarks>叫號時間</remarks>
+    </column>
+    <column id="COL178" populated="true" UUID="bb2fb86f-c384-4ecb-8bf3-36fec0f58311" autoIncrement="false" autoIncrementSequenceName="appointments_completed_at_seq" defaultValue="NULL" name="completed_at" nullable="1" physicalName="completed_at" precision="0" referenceCount="1" scale="0" sourceDataTypeName="UserDefinedSQLType" type="93" userDefinedTypeUUID="6497d8de-0e00-40d6-a42e-e2adca83be64" >
+     <remarks></remarks>
+    </column>
+    <column id="COL404" populated="true" UUID="fc60cc5c-e272-4512-87bb-f4cb9d60381b" autoIncrement="false" defaultValue="NULL" name="cancelled_at" nullable="1" physicalName="cancelled_at" precision="0" referenceCount="1" scale="0" sourceDataTypeName="DATETIME" type="93" userDefinedTypeUUID="6497d8de-0e00-40d6-a42e-e2adca83be64" >
+     <remarks>取消時間</remarks>
+    </column>
+    </folder>
+    <folder id="FOLTAB1703" populated="true" name="Exported Keys" physicalName="Exported Keys" type="3">
+    </folder>
+    <folder id="FOLTAB1702" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
+    </folder>
+    <folder id="FOLTAB1704" populated="true" name="Indices" physicalName="Indices" type="4">
+    <index id="IDX179" populated="true" UUID="d24a4652-1af5-4503-aab1-35c67ee4150b" clustered="false" name="PRIMARY" physicalName="PRIMARY" primaryKeyIndex="true" qualifier="clinic_registration" unique="true" >
+     <index-column id="IDC180" populated="true" UUID="9a24c79d-a1fb-4d2d-8dc2-2a095252036b" ascendingOrDescending="UNSPECIFIED" column-ref="COL171" name="appt_id" physicalName="appt_id" />
+    </index>
+    <index id="IDX181" populated="true" UUID="283ce737-891f-448e-99da-d3b537d84ac1" clustered="false" name="uq_appointments_schedule_queue" physicalName="uq_appointments_schedule_queue" primaryKeyIndex="false" qualifier="clinic_registration" unique="true" >
+     <index-column id="IDC182" populated="true" UUID="765eb619-1d33-4d9a-9114-03c1dca8a968" ascendingOrDescending="ASCENDING" column-ref="COL173" name="schedule_id" physicalName="schedule_id" />
+     <index-column id="IDC183" populated="true" UUID="52849856-7ad8-45f2-88db-408664f8dc99" ascendingOrDescending="ASCENDING" column-ref="COL174" name="queue_no" physicalName="queue_no" />
+    </index>
+    <index id="IDX184" populated="true" UUID="0d3a368a-48e1-4138-a47c-2e0fce7e076f" clustered="false" name="idx_appointments_schedule_status" physicalName="idx_appointments_schedule_status" primaryKeyIndex="false" qualifier="clinic_registration" unique="false" >
+     <index-column id="IDC185" populated="true" UUID="b542d6a1-2e26-45a7-ad82-880fd02789aa" ascendingOrDescending="ASCENDING" column-ref="COL173" name="schedule_id" physicalName="schedule_id" />
+     <index-column id="IDC186" populated="true" UUID="54658ff6-3067-4690-84f2-e1d811832569" ascendingOrDescending="ASCENDING" column-ref="COL175" name="status" physicalName="status" />
+     <index-column id="IDC187" populated="true" UUID="da7fd002-b62d-41d6-a0cf-1eaf282b718b" ascendingOrDescending="ASCENDING" column-ref="COL174" name="queue_no" physicalName="queue_no" />
+    </index>
+    <index id="IDX409" populated="true" UUID="2803ce9d-6444-4b80-b7b6-0b74898f24cf" clustered="false" name="idx_appointments_patient" physicalName="idx_appointments_patient" primaryKeyIndex="false" qualifier="clinic_registration" unique="false" >
+     <index-column id="IDC410" populated="true" UUID="14683a5f-151f-44e1-9ae5-d4992b99427f" ascendingOrDescending="ASCENDING" column-ref="COL172" name="patient_id" physicalName="patient_id" />
+    </index>
+   </folder>
+  </table>
+  <table id="TAB188" populated="true" UUID="744cc7ee-f824-4132-b392-81a1955c1c34" name="departments" objectType="TABLE" physicalName="departments" >
+   <remarks>科別</remarks>
+   <folder id="FOLTAB1881" populated="true" name="Columns" physicalName="Columns" type="1">
+    <column id="COL189" populated="true" UUID="e2c54d85-3f3c-4e3d-80a7-e512224b89e4" autoIncrement="true" defaultValue="" name="dept_id" nullable="0" physicalName="dept_id" precision="0" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="INT UNSIGNED" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks></remarks>
+    </column>
+    <column id="COL190" populated="true" UUID="91fd4e3c-549e-4f47-a1b3-f95b1186f3aa" autoIncrement="false" defaultValue="" name="name" nullable="0" physicalName="name" precision="100" referenceCount="1" scale="0" sourceDataTypeName="VARCHAR" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks></remarks>
+    </column>
+    <column id="COL191" populated="true" UUID="5ab73fba-5e2f-456d-8327-8a749fb92d78" autoIncrement="false" defaultValue="NULL" name="description" nullable="1" physicalName="description" precision="65535" referenceCount="1" scale="0" sourceDataTypeName="TEXT" type="-1" userDefinedTypeUUID="9a814859-ab26-4acd-9415-ea82291bcac1" >
+     <remarks></remarks>
+    </column>
+    </folder>
+    <folder id="FOLTAB1883" populated="true" name="Exported Keys" physicalName="Exported Keys" type="3">
+    </folder>
+    <folder id="FOLTAB1882" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
+    </folder>
+    <folder id="FOLTAB1884" populated="true" name="Indices" physicalName="Indices" type="4">
+    <index id="IDX192" populated="true" UUID="3bc2bf7d-f421-4aaa-8e73-7cf4f816c9de" clustered="false" name="PRIMARY" physicalName="PRIMARY" primaryKeyIndex="true" qualifier="clinic_registration" unique="true" >
+     <index-column id="IDC193" populated="true" UUID="bf8b9e67-2f5e-4c69-8c97-c02e8db3e85a" ascendingOrDescending="UNSPECIFIED" column-ref="COL189" name="dept_id" physicalName="dept_id" />
+    </index>
+    <index id="IDX194" populated="true" UUID="4aabd2c9-1c90-418c-9026-24d7330b3708" clustered="false" name="uq_departments_name" physicalName="uq_departments_name" primaryKeyIndex="false" qualifier="clinic_registration" unique="true" >
+     <index-column id="IDC195" populated="true" UUID="9ebdbd7f-64cf-4ebe-be58-51e30f089ac6" ascendingOrDescending="ASCENDING" column-ref="COL190" name="name" physicalName="name" />
+    </index>
+   </folder>
+  </table>
+  <table id="TAB196" populated="true" UUID="03f16928-7b25-422d-b06a-a6b56d1aa700" name="doctors" objectType="TABLE" physicalName="doctors" >
+   <remarks>醫師資料</remarks>
+   <folder id="FOLTAB1961" populated="true" name="Columns" physicalName="Columns" type="1">
+    <column id="COL197" populated="true" UUID="fda90a0d-39e9-42fa-9b7c-b9736c857f09" autoIncrement="true" defaultValue="" name="doctor_id" nullable="0" physicalName="doctor_id" precision="0" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="INT UNSIGNED" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks></remarks>
+    </column>
+    <column id="COL198" populated="true" UUID="24165bf8-14a8-434c-a089-ad51460e7acd" autoIncrement="false" defaultValue="" name="user_id" nullable="0" physicalName="user_id" precision="0" referenceCount="2" scale="0" sourceDataTypeName="INT UNSIGNED" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks></remarks>
+    </column>
+    <column id="COL199" populated="true" UUID="711892da-c2f5-45ea-9357-5d016d0fc199" autoIncrement="false" defaultValue="" name="dept_id" nullable="0" physicalName="dept_id" precision="0" referenceCount="2" scale="0" sourceDataTypeName="INT UNSIGNED" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks></remarks>
+    </column>
+    <column id="COL200" populated="true" UUID="2c065c4f-54d7-4e7a-8c62-53762641b501" autoIncrement="false" defaultValue="NULL" name="title" nullable="1" physicalName="title" precision="100" referenceCount="1" scale="0" sourceDataTypeName="VARCHAR" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks></remarks>
+    </column>
+    </folder>
+    <folder id="FOLTAB1963" populated="true" name="Exported Keys" physicalName="Exported Keys" type="3">
+    </folder>
+    <folder id="FOLTAB1962" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
+    </folder>
+    <folder id="FOLTAB1964" populated="true" name="Indices" physicalName="Indices" type="4">
+    <index id="IDX201" populated="true" UUID="ef5facbc-f126-4d6e-b9f0-3a45158da2b9" clustered="false" name="PRIMARY" physicalName="PRIMARY" primaryKeyIndex="true" qualifier="clinic_registration" unique="true" >
+     <index-column id="IDC202" populated="true" UUID="73f6e3bc-4f7c-410e-8e0d-7aa4e8261ef7" ascendingOrDescending="UNSPECIFIED" column-ref="COL197" name="doctor_id" physicalName="doctor_id" />
+    </index>
+    <index id="IDX203" populated="true" UUID="0628dd03-7457-404d-8788-ee87165f6b95" clustered="false" name="uq_doctors_user" physicalName="uq_doctors_user" primaryKeyIndex="false" qualifier="clinic_registration" unique="true" >
+     <index-column id="IDC204" populated="true" UUID="0e7890f9-2e23-4b66-9f2c-70fa4cff9aae" ascendingOrDescending="ASCENDING" column-ref="COL198" name="user_id" physicalName="user_id" />
+    </index>
+    <index id="IDX205" populated="true" UUID="e2b27c9c-cfad-4fe8-83e6-b83d40c9bee2" clustered="false" name="idx_doctors_dept" physicalName="idx_doctors_dept" primaryKeyIndex="false" qualifier="clinic_registration" unique="false" >
+     <index-column id="IDC206" populated="true" UUID="a0adbdf4-d9ca-4cd6-831e-a267ec5fc6e8" ascendingOrDescending="ASCENDING" column-ref="COL199" name="dept_id" physicalName="dept_id" />
+    </index>
+   </folder>
+  </table>
+  <table id="TAB207" populated="true" UUID="76bb7aac-1c23-4424-b9dc-d52531b461a3" name="medical_records" objectType="TABLE" physicalName="medical_records" >
+   <remarks></remarks>
+   <folder id="FOLTAB2071" populated="true" name="Columns" physicalName="Columns" type="1">
+    <column id="COL208" populated="true" UUID="cc46ac89-f0df-413b-a581-b6d6fdcfbf78" autoIncrement="true" defaultValue="" name="record_id" nullable="0" physicalName="record_id" precision="0" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="INT UNSIGNED" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks></remarks>
+    </column>
+    <column id="COL209" populated="true" UUID="e7e728f8-8536-4d90-b7db-3a4a8cd4dafb" autoIncrement="false" defaultValue="" name="appt_id" nullable="0" physicalName="appt_id" precision="0" referenceCount="2" scale="0" sourceDataTypeName="INT UNSIGNED" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks></remarks>
+    </column>
+    <column id="COL210" populated="true" UUID="291ce930-1c98-467e-bbe3-962ba815a7a6" autoIncrement="false" defaultValue="" name="diagnosis" nullable="0" physicalName="diagnosis" precision="65535" referenceCount="1" scale="0" sourceDataTypeName="TEXT" type="-1" userDefinedTypeUUID="9a814859-ab26-4acd-9415-ea82291bcac1" >
+     <remarks></remarks>
+    </column>
+    <column id="COL211" populated="true" UUID="755bfbeb-705f-4860-9364-4f2dca17221e" autoIncrement="false" defaultValue="NULL" name="notes" nullable="1" physicalName="notes" precision="65535" referenceCount="1" scale="0" sourceDataTypeName="TEXT" type="-1" userDefinedTypeUUID="9a814859-ab26-4acd-9415-ea82291bcac1" >
+     <remarks></remarks>
+    </column>
+    <column id="COL212" populated="true" UUID="dc2bb78a-d6c5-4fe9-b79e-76a7168e62c0" autoIncrement="false" defaultValue="current_timestamp()" name="created_at" nullable="0" physicalName="created_at" precision="0" referenceCount="1" scale="0" sourceDataTypeName="DATETIME" type="93" userDefinedTypeUUID="6497d8de-0e00-40d6-a42e-e2adca83be64" >
+     <remarks></remarks>
+    </column>
+    <column id="COL213" populated="true" UUID="13f11215-2ce0-498d-a609-4c64ee586c07" autoIncrement="false" defaultValue="current_timestamp() ON UPDATE current_timestamp()" name="updated_at" nullable="0" physicalName="updated_at" precision="0" referenceCount="1" scale="0" sourceDataTypeName="DATETIME" type="93" userDefinedTypeUUID="6497d8de-0e00-40d6-a42e-e2adca83be64" >
+     <remarks></remarks>
+    </column>
+    </folder>
+    <folder id="FOLTAB2073" populated="true" name="Exported Keys" physicalName="Exported Keys" type="3">
+    </folder>
+    <folder id="FOLTAB2072" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
+    </folder>
+    <folder id="FOLTAB2074" populated="true" name="Indices" physicalName="Indices" type="4">
+    <index id="IDX214" populated="true" UUID="743a0518-5097-4091-acf1-dc392a8d2a9b" clustered="false" name="PRIMARY" physicalName="PRIMARY" primaryKeyIndex="true" qualifier="clinic_registration" unique="true" >
+     <index-column id="IDC215" populated="true" UUID="fdfc770d-7426-4495-8271-44321400548a" ascendingOrDescending="UNSPECIFIED" column-ref="COL208" name="record_id" physicalName="record_id" />
+    </index>
+    <index id="IDX216" populated="true" UUID="ccfab0ea-71cb-4ab3-a10f-0963d6b194f7" clustered="false" name="uq_medical_records_appt" physicalName="uq_medical_records_appt" primaryKeyIndex="false" qualifier="clinic_registration" unique="true" >
+     <index-column id="IDC217" populated="true" UUID="21e7183e-3c91-4b58-bc83-7528f8111222" ascendingOrDescending="ASCENDING" column-ref="COL209" name="appt_id" physicalName="appt_id" />
+    </index>
+   </folder>
+  </table>
+  <table id="TAB218" populated="true" UUID="888fd50d-bb6c-4f6b-96c9-85653a6e100f" name="medicines" objectType="TABLE" physicalName="medicines" >
+   <remarks></remarks>
+   <folder id="FOLTAB2181" populated="true" name="Columns" physicalName="Columns" type="1">
+    <column id="COL219" populated="true" UUID="eccad26b-f69b-4724-8f5c-bcfcf2fb0da0" autoIncrement="true" defaultValue="" name="medicine_id" nullable="0" physicalName="medicine_id" precision="0" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="INT UNSIGNED" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks></remarks>
+    </column>
+    <column id="COL220" populated="true" UUID="d537ebc2-9ff1-484b-90be-1ac51f7b6bb8" autoIncrement="false" defaultValue="" name="name" nullable="0" physicalName="name" precision="150" referenceCount="1" scale="0" sourceDataTypeName="VARCHAR" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks></remarks>
+    </column>
+    <column id="COL221" populated="true" UUID="bf0222f2-ac88-46de-b383-bc1120a12a00" autoIncrement="false" defaultValue="" name="unit" nullable="0" physicalName="unit" precision="20" referenceCount="1" scale="0" sourceDataTypeName="VARCHAR" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks></remarks>
+    </column>
+    <column id="COL222" populated="true" UUID="d67f6faf-6027-41c3-98e7-b6b9185293a9" autoIncrement="false" defaultValue="0.00" name="price" nullable="0" physicalName="price" precision="10" referenceCount="1" scale="2" sourceDataTypeName="DECIMAL" type="3" userDefinedTypeUUID="cc1304ea-628a-4fc5-a84a-06ba14759152" >
+     <remarks></remarks>
+    </column>
+    <column id="COL406" populated="true" UUID="5f7f7434-5cda-4664-b78d-d64ccd75bd54" autoIncrement="false" defaultValue="1" name="is_active" nullable="0" physicalName="is_active" precision="0" referenceCount="1" scale="0" sourceDataTypeName="TINYINT UNSIGNED" type="-6" userDefinedTypeUUID="608a1d2c-c960-44ac-b1f3-503aba0a5b7b" >
+     <remarks>1 使用中、0 停用</remarks>
+    </column>
+    </folder>
+    <folder id="FOLTAB2183" populated="true" name="Exported Keys" physicalName="Exported Keys" type="3">
+    </folder>
+    <folder id="FOLTAB2182" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
+    </folder>
+    <folder id="FOLTAB2184" populated="true" name="Indices" physicalName="Indices" type="4">
+    <index id="IDX223" populated="true" UUID="d58672cb-b1d1-48e1-8465-6579d420dbfa" clustered="false" name="PRIMARY" physicalName="PRIMARY" primaryKeyIndex="true" qualifier="clinic_registration" unique="true" >
+     <index-column id="IDC224" populated="true" UUID="8d7b3538-7e22-414b-991e-0e0d88c51247" ascendingOrDescending="UNSPECIFIED" column-ref="COL219" name="medicine_id" physicalName="medicine_id" />
+    </index>
+    <index id="IDX411" populated="true" UUID="e434ac0c-b61b-4fd9-b536-f666b8b72798" clustered="false" name="uq_medicines_name" physicalName="uq_medicines_name" primaryKeyIndex="false" qualifier="clinic_registration" unique="true" >
+     <index-column id="IDC412" populated="true" UUID="6b889cd4-e2a6-473a-b9be-e6bc732d0346" ascendingOrDescending="ASCENDING" column-ref="COL220" name="name" physicalName="name" />
+    </index>
+   </folder>
+  </table>
+  <table id="TAB225" populated="true" UUID="1ecd6c61-beb0-4759-8168-7143038afe68" name="notifications" objectType="TABLE" physicalName="notifications" >
+   <remarks></remarks>
+   <folder id="FOLTAB2251" populated="true" name="Columns" physicalName="Columns" type="1">
+    <column id="COL226" populated="true" UUID="f3453fb4-e8b0-49fd-80d3-70c35d610e10" autoIncrement="true" defaultValue="" name="notif_id" nullable="0" physicalName="notif_id" precision="0" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="INT UNSIGNED" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks></remarks>
+    </column>
+    <column id="COL227" populated="true" UUID="49a21823-4aca-41c0-ab34-abcb7d3e5050" autoIncrement="false" defaultValue="" name="user_id" nullable="0" physicalName="user_id" precision="0" referenceCount="2" scale="0" sourceDataTypeName="INT UNSIGNED" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks></remarks>
+    </column>
+    <column id="COL228" populated="true" UUID="ab49f149-23ec-457c-b319-3cc86fe1a29a" autoIncrement="false" defaultValue="" name="message" nullable="0" physicalName="message" precision="65535" referenceCount="1" scale="0" sourceDataTypeName="TEXT" type="-1" userDefinedTypeUUID="9a814859-ab26-4acd-9415-ea82291bcac1" >
+     <remarks></remarks>
+    </column>
+    <column id="COL229" populated="true" UUID="94cfab24-8624-4908-ad9f-df2f3aba21e8" autoIncrement="false" defaultValue="0" name="is_read" nullable="0" physicalName="is_read" precision="0" referenceCount="1" scale="0" sourceDataTypeName="TINYINT UNSIGNED" type="-6" userDefinedTypeUUID="608a1d2c-c960-44ac-b1f3-503aba0a5b7b" >
+     <remarks></remarks>
+    </column>
+    <column id="COL230" populated="true" UUID="13c532aa-9334-4a16-8f9d-96449fcdc17b" autoIncrement="false" defaultValue="current_timestamp()" name="created_at" nullable="0" physicalName="created_at" precision="0" referenceCount="1" scale="0" sourceDataTypeName="DATETIME" type="93" userDefinedTypeUUID="6497d8de-0e00-40d6-a42e-e2adca83be64" >
+     <remarks></remarks>
+    </column>
+    </folder>
+    <folder id="FOLTAB2253" populated="true" name="Exported Keys" physicalName="Exported Keys" type="3">
+    </folder>
+    <folder id="FOLTAB2252" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
+    </folder>
+    <folder id="FOLTAB2254" populated="true" name="Indices" physicalName="Indices" type="4">
+    <index id="IDX231" populated="true" UUID="3b670c7d-9edd-4212-9390-f3a704e5d245" clustered="false" name="PRIMARY" physicalName="PRIMARY" primaryKeyIndex="true" qualifier="clinic_registration" unique="true" >
+     <index-column id="IDC232" populated="true" UUID="022620d2-b336-4627-8702-32b3cf4d3b4d" ascendingOrDescending="UNSPECIFIED" column-ref="COL226" name="notif_id" physicalName="notif_id" />
+    </index>
+    <index id="IDX233" populated="true" UUID="cf9701bd-3a3f-48e6-b191-6bd51a33dabd" clustered="false" name="idx_notifications_user_read_created" physicalName="idx_notifications_user_read_created" primaryKeyIndex="false" qualifier="clinic_registration" unique="false" >
+     <index-column id="IDC234" populated="true" UUID="9be555a7-3ade-4f5c-8067-c16c2c7c0c8f" ascendingOrDescending="ASCENDING" column-ref="COL227" name="user_id" physicalName="user_id" />
+     <index-column id="IDC235" populated="true" UUID="87c96fe1-216e-4082-acf9-06e0697607e2" ascendingOrDescending="ASCENDING" column-ref="COL229" name="is_read" physicalName="is_read" />
+     <index-column id="IDC236" populated="true" UUID="fa67aba4-111c-4dbb-9fb4-b49a760887f2" ascendingOrDescending="ASCENDING" column-ref="COL230" name="created_at" physicalName="created_at" />
+    </index>
+   </folder>
+  </table>
+  <table id="TAB237" populated="true" UUID="db607ec9-31ec-4cb2-9ff0-19e37effdaf1" name="patient_profiles" objectType="TABLE" physicalName="patient_profiles" >
+   <remarks>病患基本資料</remarks>
+   <folder id="FOLTAB2371" populated="true" name="Columns" physicalName="Columns" type="1">
+    <column id="COL238" populated="true" UUID="caf3f23e-d4e7-4a9a-a388-a23061950967" autoIncrement="true" defaultValue="" name="patient_id" nullable="0" physicalName="patient_id" precision="0" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="INT UNSIGNED" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks></remarks>
+    </column>
+    <column id="COL239" populated="true" UUID="a147212b-4f45-46cf-b351-550409379d56" autoIncrement="false" defaultValue="" name="user_id" nullable="0" physicalName="user_id" precision="0" referenceCount="2" scale="0" sourceDataTypeName="INT UNSIGNED" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks></remarks>
+    </column>
+    <column id="COL401" populated="true" UUID="4c48c96f-bd9b-4ade-a9d9-b0e5f9c86f87" autoIncrement="false" defaultValue="NULL" name="id_number" nullable="1" physicalName="id_number" precision="20" referenceCount="1" scale="0" sourceDataTypeName="VARCHAR" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks>身分證字號，現場建檔與綁定帳號用</remarks>
+    </column>
+    <column id="COL240" populated="true" UUID="79d50168-b2ea-4ba9-99ab-205837d3b97b" autoIncrement="false" defaultValue="NULL" name="birthday" nullable="1" physicalName="birthday" precision="0" referenceCount="1" scale="0" sourceDataTypeName="DATE" type="91" userDefinedTypeUUID="ee349be3-6af2-46e1-b305-975f5354b009" >
+     <remarks></remarks>
+    </column>
+    <column id="COL241" populated="true" UUID="9da2ebbd-6a9b-4c22-8587-12daace14c88" autoIncrement="false" defaultValue="NULL" name="gender" nullable="1" physicalName="gender" precision="20" referenceCount="1" scale="0" sourceDataTypeName="VARCHAR" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks>male/female/other/unspecified</remarks>
+    </column>
+    <column id="COL242" populated="true" UUID="aa51eebf-c9ae-442c-a46d-9962c93b1793" autoIncrement="false" defaultValue="NULL" name="emergency_contact" nullable="1" physicalName="emergency_contact" precision="100" referenceCount="1" scale="0" sourceDataTypeName="VARCHAR" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks></remarks>
+    </column>
+    <column id="COL243" populated="true" UUID="17db365d-0cce-465d-ac9b-6d6c0db1c61f" autoIncrement="false" defaultValue="NULL" name="emergency_phone" nullable="1" physicalName="emergency_phone" precision="20" referenceCount="1" scale="0" sourceDataTypeName="VARCHAR" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks></remarks>
+    </column>
+    </folder>
+    <folder id="FOLTAB2373" populated="true" name="Exported Keys" physicalName="Exported Keys" type="3">
+    </folder>
+    <folder id="FOLTAB2372" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
+    </folder>
+    <folder id="FOLTAB2374" populated="true" name="Indices" physicalName="Indices" type="4">
+    <index id="IDX244" populated="true" UUID="eea56929-df91-47e4-aed4-3bedfaf1f136" clustered="false" name="PRIMARY" physicalName="PRIMARY" primaryKeyIndex="true" qualifier="clinic_registration" unique="true" >
+     <index-column id="IDC245" populated="true" UUID="6dd1c90c-1ec9-4f9b-8710-bf45266ed6a5" ascendingOrDescending="UNSPECIFIED" column-ref="COL238" name="patient_id" physicalName="patient_id" />
+    </index>
+    <index id="IDX246" populated="true" UUID="06052528-b26c-46fb-b321-ab08fe944eb4" clustered="false" name="uq_patient_profiles_user" physicalName="uq_patient_profiles_user" primaryKeyIndex="false" qualifier="clinic_registration" unique="true" >
+     <index-column id="IDC247" populated="true" UUID="6c880774-d370-4102-85a3-43a453547941" ascendingOrDescending="ASCENDING" column-ref="COL239" name="user_id" physicalName="user_id" />
+    </index>
+    <index id="IDX407" populated="true" UUID="28d9da69-1b4d-44f2-8f41-4ddece4e41d2" clustered="false" name="uq_patient_profiles_id_number" physicalName="uq_patient_profiles_id_number" primaryKeyIndex="false" qualifier="clinic_registration" unique="true" >
+     <index-column id="IDC408" populated="true" UUID="c335abd2-e44d-4366-bfe6-b5e2c439c0ce" ascendingOrDescending="ASCENDING" column-ref="COL401" name="id_number" physicalName="id_number" />
+    </index>
+   </folder>
+  </table>
+  <table id="TAB248" populated="true" UUID="c9af1ac8-f624-43c4-9b02-90f472d13e11" name="payments" objectType="TABLE" physicalName="payments" >
+   <remarks></remarks>
+   <folder id="FOLTAB2481" populated="true" name="Columns" physicalName="Columns" type="1">
+    <column id="COL249" populated="true" UUID="719d493b-5892-43dc-82b0-66f229fd0da0" autoIncrement="true" defaultValue="" name="payment_id" nullable="0" physicalName="payment_id" precision="0" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="INT UNSIGNED" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks></remarks>
+    </column>
+    <column id="COL250" populated="true" UUID="657f8ca8-a32f-4cbb-91af-ab697edad6f9" autoIncrement="false" defaultValue="" name="appt_id" nullable="0" physicalName="appt_id" precision="0" referenceCount="2" scale="0" sourceDataTypeName="INT UNSIGNED" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks></remarks>
+    </column>
+    <column id="COL251" populated="true" UUID="13518458-91c7-4630-9006-73e9b6db8168" autoIncrement="false" defaultValue="" name="amount" nullable="0" physicalName="amount" precision="10" referenceCount="1" scale="2" sourceDataTypeName="DECIMAL" type="3" userDefinedTypeUUID="cc1304ea-628a-4fc5-a84a-06ba14759152" >
+     <remarks></remarks>
+    </column>
+    <column id="COL252" populated="true" UUID="b07e40db-8b5b-4a38-aaf8-f92f3400eab9" autoIncrement="false" defaultValue="NULL" name="method" nullable="1" physicalName="method" precision="20" referenceCount="1" scale="0" sourceDataTypeName="VARCHAR" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks></remarks>
+    </column>
+    <column id="COL253" populated="true" UUID="69ab404d-b09b-4aff-b244-fde42d3460d9" autoIncrement="false" defaultValue="&apos;unpaid&apos;" name="status" nullable="0" physicalName="status" precision="20" referenceCount="1" scale="0" sourceDataTypeName="VARCHAR" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks></remarks>
+    </column>
+    <column id="COL254" populated="true" UUID="4a5180b8-cf6c-451e-8a66-1996771ad9f7" autoIncrement="false" defaultValue="NULL" name="paid_at" nullable="1" physicalName="paid_at" precision="0" referenceCount="1" scale="0" sourceDataTypeName="DATETIME" type="93" userDefinedTypeUUID="6497d8de-0e00-40d6-a42e-e2adca83be64" >
+     <remarks></remarks>
+    </column>
+    </folder>
+    <folder id="FOLTAB2483" populated="true" name="Exported Keys" physicalName="Exported Keys" type="3">
+    </folder>
+    <folder id="FOLTAB2482" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
+    </folder>
+    <folder id="FOLTAB2484" populated="true" name="Indices" physicalName="Indices" type="4">
+    <index id="IDX255" populated="true" UUID="0681e7a2-a8b8-4d84-b33d-e92ea3c38031" clustered="false" name="PRIMARY" physicalName="PRIMARY" primaryKeyIndex="true" qualifier="clinic_registration" unique="true" >
+     <index-column id="IDC256" populated="true" UUID="0d2ef15f-3338-475d-b7f3-3989a4f62c09" ascendingOrDescending="UNSPECIFIED" column-ref="COL249" name="payment_id" physicalName="payment_id" />
+    </index>
+    <index id="IDX257" populated="true" UUID="c2aba981-16e3-4550-a646-bf24bc90b7e8" clustered="false" name="uq_payments_appt" physicalName="uq_payments_appt" primaryKeyIndex="false" qualifier="clinic_registration" unique="true" >
+     <index-column id="IDC258" populated="true" UUID="9e3cc408-a20c-47d8-bc48-5215f1ed5d85" ascendingOrDescending="ASCENDING" column-ref="COL250" name="appt_id" physicalName="appt_id" />
+    </index>
+    <index id="IDX415" populated="true" UUID="21534412-1304-45bb-ae81-fe0f213e9c23" clustered="false" name="idx_payments_status" physicalName="idx_payments_status" primaryKeyIndex="false" qualifier="clinic_registration" unique="false" >
+     <index-column id="IDC416" populated="true" UUID="81693d81-aa34-4a99-8e8c-344eec9135ba" ascendingOrDescending="ASCENDING" column-ref="COL253" name="status" physicalName="status" />
+    </index>
+   </folder>
+  </table>
+  <table id="TAB259" populated="true" UUID="ef678ddc-28b2-42c9-b9f1-7b7021215954" name="prescriptions" objectType="TABLE" physicalName="prescriptions" >
+   <remarks></remarks>
+   <folder id="FOLTAB2591" populated="true" name="Columns" physicalName="Columns" type="1">
+    <column id="COL260" populated="true" UUID="21d2c5b6-4057-4de2-bd51-8e0df69c6759" autoIncrement="false" defaultValue="" name="record_id" nullable="0" physicalName="record_id" precision="0" primaryKeySeq="0" referenceCount="2" scale="0" sourceDataTypeName="INT UNSIGNED" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks></remarks>
+    </column>
+    <column id="COL261" populated="true" UUID="9a415dfb-ceb0-4131-bcbc-7c59e7fed236" autoIncrement="false" defaultValue="" name="medicine_id" nullable="0" physicalName="medicine_id" precision="0" primaryKeySeq="1" referenceCount="2" scale="0" sourceDataTypeName="INT UNSIGNED" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks></remarks>
+    </column>
+    <column id="COL262" populated="true" UUID="3efc2ef3-a73a-4810-b0f4-9a5f359ec4d2" autoIncrement="false" defaultValue="" name="dosage" nullable="0" physicalName="dosage" precision="255" referenceCount="1" scale="0" sourceDataTypeName="VARCHAR" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks></remarks>
+    </column>
+    <column id="COL263" populated="true" UUID="6691cc2d-1816-45ac-8a02-505488cd327c" autoIncrement="false" defaultValue="" name="days" nullable="0" physicalName="days" precision="0" referenceCount="1" scale="0" sourceDataTypeName="SMALLINT UNSIGNED" type="5" userDefinedTypeUUID="69fb547f-e14c-4748-9746-4c0e9e94eb52" >
+     <remarks></remarks>
+    </column>
+    <column id="COL405" populated="true" UUID="fcb0417a-0ca6-492c-9e80-97a71bc7230d" autoIncrement="false" defaultValue="" name="unit_price" nullable="0" physicalName="unit_price" precision="10" referenceCount="1" scale="2" sourceDataTypeName="DECIMAL" type="3" userDefinedTypeUUID="cc1304ea-628a-4fc5-a84a-06ba14759152" >
+     <remarks>開立當下的藥品單價</remarks>
+    </column>
+    </folder>
+    <folder id="FOLTAB2593" populated="true" name="Exported Keys" physicalName="Exported Keys" type="3">
+    </folder>
+    <folder id="FOLTAB2592" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
+    </folder>
+    <folder id="FOLTAB2594" populated="true" name="Indices" physicalName="Indices" type="4">
+    <index id="IDX264" populated="true" UUID="d06c11fc-bc9d-4ea3-982d-db3559dbe4d0" clustered="false" name="PRIMARY" physicalName="PRIMARY" primaryKeyIndex="true" qualifier="clinic_registration" unique="true" >
+     <index-column id="IDC265" populated="true" UUID="d7f4ceca-8028-4f92-aa69-21d7a3956936" ascendingOrDescending="UNSPECIFIED" column-ref="COL260" name="record_id" physicalName="record_id" />
+     <index-column id="IDC266" populated="true" UUID="bc6cab0c-d669-4d63-a16b-338be6caa431" ascendingOrDescending="UNSPECIFIED" column-ref="COL261" name="medicine_id" physicalName="medicine_id" />
+    </index>
+    <index id="IDX267" populated="true" UUID="cd145b9f-cf54-4dd0-ae9e-df5738b85ccc" clustered="false" name="idx_prescriptions_medicine" physicalName="idx_prescriptions_medicine" primaryKeyIndex="false" qualifier="clinic_registration" unique="false" >
+     <index-column id="IDC268" populated="true" UUID="d731a44c-08d7-40b8-a525-b1199f631414" ascendingOrDescending="ASCENDING" column-ref="COL261" name="medicine_id" physicalName="medicine_id" />
+    </index>
+   </folder>
+  </table>
+  <table id="TAB269" populated="true" UUID="29cea7c5-3d8a-419f-bdf8-59a59d10bb21" name="queue_status" objectType="TABLE" physicalName="queue_status" >
+   <remarks></remarks>
+   <folder id="FOLTAB2691" populated="true" name="Columns" physicalName="Columns" type="1">
+    <column id="COL270" populated="true" UUID="66c9f31d-0bd1-4af9-a219-22dce80de945" autoIncrement="false" defaultValue="" name="schedule_id" nullable="0" physicalName="schedule_id" precision="0" primaryKeySeq="0" referenceCount="2" scale="0" sourceDataTypeName="INT UNSIGNED" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks></remarks>
+    </column>
+    <column id="COL271" populated="true" UUID="d41d8e04-c710-45d2-805e-4f4397729c68" autoIncrement="false" defaultValue="NULL" name="current_no" nullable="1" physicalName="current_no" precision="0" referenceCount="1" scale="0" sourceDataTypeName="INT UNSIGNED" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks></remarks>
+    </column>
+    <column id="COL272" populated="true" UUID="7defa4f4-9c53-4865-8eba-312e5047fa91" autoIncrement="false" defaultValue="current_timestamp() ON UPDATE current_timestamp()" name="updated_at" nullable="0" physicalName="updated_at" precision="0" referenceCount="1" scale="0" sourceDataTypeName="DATETIME" type="93" userDefinedTypeUUID="6497d8de-0e00-40d6-a42e-e2adca83be64" >
+     <remarks></remarks>
+    </column>
+    </folder>
+    <folder id="FOLTAB2693" populated="true" name="Exported Keys" physicalName="Exported Keys" type="3">
+    </folder>
+    <folder id="FOLTAB2692" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
+    </folder>
+    <folder id="FOLTAB2694" populated="true" name="Indices" physicalName="Indices" type="4">
+    <index id="IDX273" populated="true" UUID="458e8494-a500-4481-9d69-ae3787a7ef81" clustered="false" name="PRIMARY" physicalName="PRIMARY" primaryKeyIndex="true" qualifier="clinic_registration" unique="true" >
+     <index-column id="IDC274" populated="true" UUID="b1fc7dd3-8c2c-4161-a864-6e07dd57aa47" ascendingOrDescending="UNSPECIFIED" column-ref="COL270" name="schedule_id" physicalName="schedule_id" />
+    </index>
+   </folder>
+  </table>
+  <table id="TAB278" populated="true" UUID="15a28833-4643-40a0-99d3-ef2441158a5a" name="schedules" objectType="TABLE" physicalName="schedules" >
+   <remarks></remarks>
+   <folder id="FOLTAB2781" populated="true" name="Columns" physicalName="Columns" type="1">
+    <column id="COL279" populated="true" UUID="14015647-3bda-4849-a663-ef7bbba4345b" autoIncrement="true" defaultValue="" name="schedule_id" nullable="0" physicalName="schedule_id" precision="0" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="INT UNSIGNED" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks></remarks>
+    </column>
+    <column id="COL280" populated="true" UUID="e9215adc-f89c-4490-b6b1-cfd1f8c6f067" autoIncrement="false" defaultValue="" name="doctor_id" nullable="0" physicalName="doctor_id" precision="0" referenceCount="2" scale="0" sourceDataTypeName="INT UNSIGNED" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks></remarks>
+    </column>
+    <column id="COL281" populated="true" UUID="10d34033-f8fd-4154-8e7f-f4ef5264328b" autoIncrement="false" defaultValue="" name="schedule_date" nullable="0" physicalName="schedule_date" precision="0" referenceCount="1" scale="0" sourceDataTypeName="DATE" type="91" userDefinedTypeUUID="ee349be3-6af2-46e1-b305-975f5354b009" >
+     <remarks></remarks>
+    </column>
+    <column id="COL282" populated="true" UUID="6a465d8d-c3ea-4986-b8fe-c1b12d5a6aed" autoIncrement="false" defaultValue="" name="session_period" nullable="0" physicalName="session_period" precision="20" referenceCount="1" scale="0" sourceDataTypeName="VARCHAR" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks></remarks>
+    </column>
+    <column id="COL283" populated="true" UUID="ce4d04d0-9fee-4e12-b177-da2e3a34dc4d" autoIncrement="false" defaultValue="" name="quota" nullable="0" physicalName="quota" precision="0" referenceCount="1" scale="0" sourceDataTypeName="SMALLINT UNSIGNED" type="5" userDefinedTypeUUID="69fb547f-e14c-4748-9746-4c0e9e94eb52" >
+     <remarks></remarks>
+    </column>
+    <column id="COL284" populated="true" UUID="1440b491-cae7-4506-87e5-3d16ac66d54d" autoIncrement="false" defaultValue="1" name="is_active" nullable="0" physicalName="is_active" precision="0" referenceCount="1" scale="0" sourceDataTypeName="TINYINT UNSIGNED" type="-6" userDefinedTypeUUID="608a1d2c-c960-44ac-b1f3-503aba0a5b7b" >
+     <remarks></remarks>
+    </column>
+    </folder>
+    <folder id="FOLTAB2783" populated="true" name="Exported Keys" physicalName="Exported Keys" type="3">
+    </folder>
+    <folder id="FOLTAB2782" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
+    </folder>
+    <folder id="FOLTAB2784" populated="true" name="Indices" physicalName="Indices" type="4">
+    <index id="IDX285" populated="true" UUID="ae3d4e84-4776-489e-a9d5-c609aea82615" clustered="false" name="PRIMARY" physicalName="PRIMARY" primaryKeyIndex="true" qualifier="clinic_registration" unique="true" >
+     <index-column id="IDC286" populated="true" UUID="afffbfa1-1fdb-4c76-9bd4-07feabe16cd5" ascendingOrDescending="UNSPECIFIED" column-ref="COL279" name="schedule_id" physicalName="schedule_id" />
+    </index>
+    <index id="IDX287" populated="true" UUID="0b0251a7-111b-4a0f-a47d-464828beae90" clustered="false" name="uq_schedules_doctor_date_session" physicalName="uq_schedules_doctor_date_session" primaryKeyIndex="false" qualifier="clinic_registration" unique="true" >
+     <index-column id="IDC288" populated="true" UUID="838e1300-37dd-40b7-9178-63ba8583a82c" ascendingOrDescending="ASCENDING" column-ref="COL280" name="doctor_id" physicalName="doctor_id" />
+     <index-column id="IDC289" populated="true" UUID="b6b68558-286e-44af-96d8-617c213fe4a9" ascendingOrDescending="ASCENDING" column-ref="COL281" name="schedule_date" physicalName="schedule_date" />
+     <index-column id="IDC290" populated="true" UUID="5c4464d7-8844-4d42-b5f2-9d14a723288e" ascendingOrDescending="ASCENDING" column-ref="COL282" name="session_period" physicalName="session_period" />
+    </index>
+    <index id="IDX291" populated="true" UUID="76fb4ee3-f9fc-4986-9d9c-7be43f7b10eb" clustered="false" name="idx_schedules_date_session" physicalName="idx_schedules_date_session" primaryKeyIndex="false" qualifier="clinic_registration" unique="false" >
+     <index-column id="IDC292" populated="true" UUID="d833cd62-1005-40ad-9f91-c487f8bfc5db" ascendingOrDescending="ASCENDING" column-ref="COL281" name="schedule_date" physicalName="schedule_date" />
+     <index-column id="IDC293" populated="true" UUID="a82e029a-0a59-4458-8d05-e832c061c126" ascendingOrDescending="ASCENDING" column-ref="COL282" name="session_period" physicalName="session_period" />
+    </index>
+   </folder>
+  </table>
+  <table id="TAB294" populated="true" UUID="78614d6f-d534-4172-ae50-02e56340c883" name="users" objectType="TABLE" physicalName="users" >
+   <remarks>所有帳號</remarks>
+   <folder id="FOLTAB2941" populated="true" name="Columns" physicalName="Columns" type="1">
+    <column id="COL295" populated="true" UUID="2b9a0a1f-1c34-4887-83fc-e55e0b1a3e94" autoIncrement="true" defaultValue="" name="user_id" nullable="0" physicalName="user_id" precision="0" primaryKeySeq="0" referenceCount="1" scale="0" sourceDataTypeName="INT UNSIGNED" type="4" userDefinedTypeUUID="63b011c7-c81f-4c75-8271-632b3c87f727" >
+     <remarks></remarks>
+    </column>
+    <column id="COL296" populated="true" UUID="3ab038f1-4b4d-48d6-afec-d443b798b221" autoIncrement="false" defaultValue="" name="name" nullable="0" physicalName="name" precision="100" referenceCount="1" scale="0" sourceDataTypeName="VARCHAR" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks></remarks>
+    </column>
+    <column id="COL297" populated="true" UUID="59735958-35dd-4ccb-8c3a-16ecbecff23e" autoIncrement="false" defaultValue="NULL" name="email" nullable="1" physicalName="email" precision="191" referenceCount="1" scale="0" sourceDataTypeName="VARCHAR" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks></remarks>
+    </column>
+    <column id="COL298" populated="true" UUID="08c9f9c6-0d59-4019-8d58-e13682cd81d0" autoIncrement="false" defaultValue="NULL" name="password_hash" nullable="1" physicalName="password_hash" precision="255" referenceCount="1" scale="0" sourceDataTypeName="VARCHAR" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks></remarks>
+    </column>
+    <column id="COL299" populated="true" UUID="8ad82eb1-3ef8-4ab0-b2e5-b7a5bb616cc1" autoIncrement="false" defaultValue="&apos;patient&apos;" name="role" nullable="0" physicalName="role" precision="20" referenceCount="1" scale="0" sourceDataTypeName="VARCHAR" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks></remarks>
+    </column>
+    <column id="COL300" populated="true" UUID="3d580224-c090-4cb8-b934-8c848e2aa304" autoIncrement="false" defaultValue="NULL" name="phone" nullable="1" physicalName="phone" precision="20" referenceCount="1" scale="0" sourceDataTypeName="VARCHAR" type="12" userDefinedTypeUUID="831ac2d4-0e65-47ec-a0b7-62b7f6b8760a" >
+     <remarks></remarks>
+    </column>
+    <column id="COL301" populated="true" UUID="1944073f-3c6b-4e1b-9c13-fabf9d03ba8c" autoIncrement="false" defaultValue="1" name="is_active" nullable="0" physicalName="is_active" precision="0" referenceCount="1" scale="0" sourceDataTypeName="TINYINT UNSIGNED" type="-6" userDefinedTypeUUID="608a1d2c-c960-44ac-b1f3-503aba0a5b7b" >
+     <remarks></remarks>
+    </column>
+    <column id="COL302" populated="true" UUID="f5637cff-78c9-4c9d-a5f8-b6b6610a056b" autoIncrement="false" defaultValue="current_timestamp()" name="created_at" nullable="0" physicalName="created_at" precision="0" referenceCount="1" scale="0" sourceDataTypeName="DATETIME" type="93" userDefinedTypeUUID="6497d8de-0e00-40d6-a42e-e2adca83be64" >
+     <remarks></remarks>
+    </column>
+    </folder>
+    <folder id="FOLTAB2943" populated="true" name="Exported Keys" physicalName="Exported Keys" type="3">
+    </folder>
+    <folder id="FOLTAB2942" populated="true" name="Imported Keys" physicalName="Imported Keys" type="2">
+    </folder>
+    <folder id="FOLTAB2944" populated="true" name="Indices" physicalName="Indices" type="4">
+    <index id="IDX303" populated="true" UUID="b63ea89f-a547-485c-9b91-0e57526a46e9" clustered="false" name="PRIMARY" physicalName="PRIMARY" primaryKeyIndex="true" qualifier="clinic_registration" unique="true" >
+     <index-column id="IDC304" populated="true" UUID="ea02ea92-99d0-405d-9a26-906aa0677ee5" ascendingOrDescending="UNSPECIFIED" column-ref="COL295" name="user_id" physicalName="user_id" />
+    </index>
+    <index id="IDX305" populated="true" UUID="b63cabe3-0d93-4676-b601-f9335229a41b" clustered="false" name="uq_users_email" physicalName="uq_users_email" primaryKeyIndex="false" qualifier="clinic_registration" unique="true" >
+     <index-column id="IDC306" populated="true" UUID="ac679956-2f6e-42c6-bcc0-9eca5050c938" ascendingOrDescending="ASCENDING" column-ref="COL297" name="email" physicalName="email" />
+    </index>
+    <index id="IDX413" populated="true" UUID="97414563-0c79-4f8e-bcb6-68740a43c77c" clustered="false" name="idx_users_phone" physicalName="idx_users_phone" primaryKeyIndex="false" qualifier="clinic_registration" unique="false" >
+     <index-column id="IDC414" populated="true" UUID="bd61513d-e65e-416c-8f98-036b26e08cb3" ascendingOrDescending="ASCENDING" column-ref="COL300" name="phone" physicalName="phone" />
+    </index>
+   </folder>
+  </table>
+  <relationships>
+   <relationship id="REL307" populated="true" UUID="8cee781b-19e5-4f89-86f6-e3ab93059119" deferrability="7" deleteRule="1" fk-table-ref="TAB207" fkCardinality="3" identifying="false" name="fk_medical_records_appt" physicalName="fk_medical_records_appt" pk-table-ref="TAB170" pkCardinality="2" updateRule="1" >
+    <column-mapping id="CMP308" populated="true" UUID="2257a46b-aaa0-4ca6-9234-a994f1bacb58" fk-column-ref="COL209" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL171" />
+   </relationship>
+   <relationship id="REL309" populated="true" UUID="d245f91e-0a82-43f4-bede-d340996c76bd" deferrability="7" deleteRule="1" fk-table-ref="TAB248" fkCardinality="3" identifying="false" name="fk_payments_appt" physicalName="fk_payments_appt" pk-table-ref="TAB170" pkCardinality="2" updateRule="1" >
+    <column-mapping id="CMP310" populated="true" UUID="7641d374-d99d-4be3-92c3-0f37de83dd8b" fk-column-ref="COL250" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL171" />
+   </relationship>
+   <relationship id="REL311" populated="true" UUID="432067ca-2531-4293-bd4a-923f7f48b87e" deferrability="7" deleteRule="1" fk-table-ref="TAB196" fkCardinality="7" identifying="false" name="fk_doctors_dept" physicalName="fk_doctors_dept" pk-table-ref="TAB188" pkCardinality="2" updateRule="1" >
+    <column-mapping id="CMP312" populated="true" UUID="8cea77e0-f0b8-45fc-927b-5d65a5a026ed" fk-column-ref="COL199" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL189" />
+   </relationship>
+   <relationship id="REL313" populated="true" UUID="584627c9-8995-456e-b57e-28d71070a76c" deferrability="7" deleteRule="1" fk-table-ref="TAB278" fkCardinality="7" identifying="false" name="fk_schedules_doctor" physicalName="fk_schedules_doctor" pk-table-ref="TAB196" pkCardinality="2" updateRule="1" >
+    <column-mapping id="CMP314" populated="true" UUID="e70b9c96-ccde-4888-a445-f05e8a6d1eb3" fk-column-ref="COL280" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL197" />
+   </relationship>
+   <relationship id="REL315" populated="true" UUID="c5e7ba8b-e280-4841-bc11-b45e31822337" deferrability="7" deleteRule="1" fk-table-ref="TAB259" fkCardinality="7" identifying="true" name="fk_prescriptions_record" physicalName="fk_prescriptions_record" pk-table-ref="TAB207" pkCardinality="2" updateRule="1" >
+    <column-mapping id="CMP316" populated="true" UUID="57108779-cd09-4554-9550-eb4e9a920674" fk-column-ref="COL260" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL208" />
+   </relationship>
+   <relationship id="REL317" populated="true" UUID="c22517ac-45f6-4977-808e-dff122d1d002" deferrability="7" deleteRule="1" fk-table-ref="TAB259" fkCardinality="7" identifying="true" name="fk_prescriptions_medicine" physicalName="fk_prescriptions_medicine" pk-table-ref="TAB218" pkCardinality="2" updateRule="1" >
+    <column-mapping id="CMP318" populated="true" UUID="9db3e869-01af-4ba5-8d23-f42f513ec44d" fk-column-ref="COL261" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL219" />
+   </relationship>
+   <relationship id="REL319" populated="true" UUID="831276ea-fd53-4d23-a14f-08a23900051a" deferrability="7" deleteRule="1" fk-table-ref="TAB170" fkCardinality="7" identifying="false" name="fk_appointments_schedule" physicalName="fk_appointments_schedule" pk-table-ref="TAB278" pkCardinality="2" updateRule="1" >
+    <column-mapping id="CMP320" populated="true" UUID="467cce23-f9e8-4f27-a406-1711012e911d" fk-column-ref="COL173" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL279" />
+   </relationship>
+   <relationship id="REL321" populated="true" UUID="2e6042bd-39ce-4416-89f1-d1665f884d0a" deferrability="7" deleteRule="1" fk-table-ref="TAB269" fkCardinality="3" identifying="true" name="fk_queue_status_schedule" physicalName="fk_queue_status_schedule" pk-table-ref="TAB278" pkCardinality="2" updateRule="1" >
+    <column-mapping id="CMP322" populated="true" UUID="729ff885-1e6e-49e6-be3d-487723b434be" fk-column-ref="COL270" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL279" />
+   </relationship>
+   <relationship id="REL323" populated="true" UUID="fe11311d-162d-45fd-ae06-a3efab51af1e" deferrability="7" deleteRule="1" fk-table-ref="TAB170" fkCardinality="7" identifying="false" name="fk_appointments_patient" physicalName="fk_appointments_patient" pk-table-ref="TAB237" pkCardinality="2" updateRule="1" >
+    <column-mapping id="CMP324" populated="true" UUID="be1fa8c3-669f-47fa-bf59-04b73f226f7a" fk-column-ref="COL172" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL238" />
+   </relationship>
+   <relationship id="REL325" populated="true" UUID="e1d92764-8bff-4cd1-8dc5-05467ed534f6" deferrability="7" deleteRule="1" fk-table-ref="TAB225" fkCardinality="7" identifying="false" name="fk_notifications_user" physicalName="fk_notifications_user" pk-table-ref="TAB294" pkCardinality="2" updateRule="1" >
+    <column-mapping id="CMP326" populated="true" UUID="1abd3553-062e-48d4-a837-f1fe3a0552b0" fk-column-ref="COL227" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL295" />
+   </relationship>
+   <relationship id="REL327" populated="true" UUID="f98118c0-218c-4a88-a7f2-a236e05555b1" deferrability="7" deleteRule="1" fk-table-ref="TAB237" fkCardinality="3" identifying="false" name="fk_patient_profiles_user" physicalName="fk_patient_profiles_user" pk-table-ref="TAB294" pkCardinality="2" updateRule="1" >
+    <column-mapping id="CMP328" populated="true" UUID="e00f8df4-d459-42ed-8961-40bf628c5943" fk-column-ref="COL239" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL295" />
+   </relationship>
+   <relationship id="REL329" populated="true" UUID="7f07fbd7-fd81-45e3-8de6-c72fe99a80ac" deferrability="7" deleteRule="1" fk-table-ref="TAB196" fkCardinality="3" identifying="false" name="fk_doctors_user" physicalName="fk_doctors_user" pk-table-ref="TAB294" pkCardinality="2" updateRule="1" >
+    <column-mapping id="CMP330" populated="true" UUID="c2dd0196-c713-4b9d-8629-5cb3379558dd" fk-column-ref="COL198" name="Column Mapping" physicalName="Column Mapping" pk-column-ref="COL295" />
+   </relationship>
+  </relationships>
+ </target-database>
+ <ddl-generator type="ca.sqlpower.architect.ddl.GenericDDLGenerator" allow-connection="true"> </ddl-generator>
+ <liquibase-settings useSeparateChangeSets="false" generateId="false" idStart="1"/>
+ <create-kettle-job-settings filePath="" jobName="" schemaName="" kettleJoinType="0" savingToFile="true" />
+ <play-pen zoom="1.0" viewportX="58" viewportY="7" relationship-style="rectilinear" names-displayLogicalNames="true" showPrimaryTag="true" showForeignTag="true" showAlternateTag="true" columnVisibility="ALL" relationshipLabelVisibility="true">
+  <table-pane table-ref="TAB170" x="930" y="240" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-pane table-ref="TAB188" x="20" y="20" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-pane table-ref="TAB196" x="330" y="20" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-pane table-ref="TAB207" x="930" y="540" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-pane table-ref="TAB218" x="330" y="540" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-pane table-ref="TAB225" x="20" y="240" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-pane table-ref="TAB237" x="630" y="240" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-pane table-ref="TAB248" x="1260" y="240" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-pane table-ref="TAB259" x="630" y="540" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-pane table-ref="TAB269" x="1260" y="20" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-pane table-ref="TAB278" x="930" y="20" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-pane table-ref="TAB294" x="330" y="240" bgColor="0xf0f0f0" fgColor="0x000000" rounded="false" dashed="false"/>
+  <table-link relationship-ref="REL311" pkConnection="0.5747126436781609" fkConnection="0.47619047619047616" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="33"/>
+  <table-link relationship-ref="REL307" pkConnection="0.5" fkConnection="0.44776119402985076" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="132"/>
+  <table-link relationship-ref="REL309" pkConnection="0.2597402597402597" fkConnection="0.425531914893617" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="33"/>
+  <table-link relationship-ref="REL315" pkConnection="0.425531914893617" fkConnection="0.4878048780487805" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="18"/>
+  <table-link relationship-ref="REL317" pkConnection="0.4878048780487805" fkConnection="0.4878048780487805" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="33"/>
+  <table-link relationship-ref="REL319" pkConnection="0.4316546762589928" fkConnection="0.5" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="132"/>
+  <table-link relationship-ref="REL313" pkConnection="0.47619047619047616" fkConnection="0.3546099290780142" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="33"/>
+  <table-link relationship-ref="REL323" pkConnection="0.5031446540880503" fkConnection="0.3463203463203463" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="33"/>
+  <table-link relationship-ref="REL321" pkConnection="0.3546099290780142" fkConnection="0.5747126436781609" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="33"/>
+  <table-link relationship-ref="REL325" pkConnection="0.4519774011299435" fkConnection="0.6504065040650406" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="18"/>
+  <table-link relationship-ref="REL327" pkConnection="0.4519774011299435" fkConnection="0.5031446540880503" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="33"/>
+  <table-link relationship-ref="REL329" pkConnection="0.4807692307692308" fkConnection="0.4608294930875576" rLineColor="0x000000" pkLabelText="" fkLabelText="" orientation="72"/>
+ </play-pen>
+ <critic-manager>
+  <critic-grouping platformType="Generic" enabled="true">
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.PrimaryKeyCritic" severity="ERROR"/>
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.RelationshipMappingTypeCritic" severity="ERROR"/>
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.EmptyRelationshipCritic" severity="ERROR"/>
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.AlphaNumericNameCritic" severity="ERROR"/>
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.AlphaNumericSequenceNameCritic" severity="ERROR"/>
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.SetDefaultOnColumnWithNoDefaultCritic" severity="ERROR"/>
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.SetNullOnNonNullableColumnCritic" severity="ERROR"/>
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.DuplicateNameCritic" severity="ERROR"/>
+  </critic-grouping>
+  <critic-grouping platformType="DB2" enabled="true">
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.DB2UnsupportedFeaturesCritic" severity="ERROR"/>
+  </critic-grouping>
+  <critic-grouping platformType="H2" enabled="true">
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.H2UnsupportedFeaturesCritic" severity="ERROR"/>
+  </critic-grouping>
+  <critic-grouping platformType="HSQLDB" enabled="true">
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.HSQLDBUnsupportedFeaturesCritic" severity="ERROR"/>
+  </critic-grouping>
+  <critic-grouping platformType="MySQL" enabled="true">
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.MySQLCommentCritic" severity="ERROR"/>
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.MySQLReservedWordsCritic" severity="ERROR"/>
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.MySQLUnsupportedFeaturesCritic" severity="ERROR"/>
+  </critic-grouping>
+  <critic-grouping platformType="Oracle" enabled="true">
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.OraclePhysicalNameCritic" severity="ERROR"/>
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.OracleReservedWordsCritic" severity="ERROR"/>
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.OracleUnsupportedFeaturesCritic" severity="ERROR"/>
+  </critic-grouping>
+  <critic-grouping platformType="PostgreSQL" enabled="true">
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.PostgreSQLReservedWordsCritic" severity="ERROR"/>
+  </critic-grouping>
+  <critic-grouping platformType="SQL Server" enabled="true">
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.SQLServerUnsupportedFeaturesCritic" severity="ERROR"/>
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.SQLServerReservedWordsCritic" severity="ERROR"/>
+  </critic-grouping>
+  <critic-grouping platformType="SQL Server 2000" enabled="true">
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.SQLServer2000UnsupportedFeaturesCritic" severity="ERROR"/>
+  </critic-grouping>
+  <critic-grouping platformType="SQL Server 2005" enabled="true">
+   <critic-settings class="ca.sqlpower.architect.ddl.critic.impl.SQLServer2005UnsupportedFeaturesCritic" severity="ERROR"/>
+  </critic-grouping>
+ </critic-manager>
+ <profiles topNCount="10">
+  </profiles>
+  <olap>
+  </olap>
+  <olap-gui>
+  </olap-gui>
+</architect-project>

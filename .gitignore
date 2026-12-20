@@ -1,1 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# 本機設定（含資料庫密碼與 jwt_secret），從 backend/db.ini.example 複製
+backend/db.ini
+
+# Node
+node_modules/
+dist/
+
+# OS
 .DS_Store
+Thumbs.db
