@@ -3,10 +3,18 @@ import { createBrowserRouter, Navigate } from 'react-router-dom';
 import { ProtectedRoute } from '../components/ProtectedRoute';
 import { useAuth } from '../hooks/useAuth';
 import { AppLayout } from '../layouts/AppLayout';
+
 import { AdminHomePage } from '../pages/AdminHomePage';
 import { CounterHomePage } from '../pages/CounterHomePage';
 import { DoctorHomePage } from '../pages/DoctorHomePage';
 import { LoginPage } from '../pages/LoginPage';
+
+import { CounterPatientsPage } from '../pages/CounterPatientsPage';
+import { CounterAppointmentsPage } from '../pages/CounterAppointmentsPage';
+import { CounterWalkInBookingPage } from '../pages/CounterWalkInBookingPage';
+import { CounterSchedulesPage } from '../pages/CounterSchedulesPage';
+import CounterPaymentsPage from '../pages/CounterPaymentsPage';
+
 import { PatientAppointmentConfirmPage } from '../pages/PatientAppointmentConfirmPage';
 import { PatientAppointmentResultPage } from '../pages/PatientAppointmentResultPage';
 import { PatientAppointmentsPage } from '../pages/PatientAppointmentsPage';
@@ -16,6 +24,7 @@ import { PatientProfilePage } from '../pages/PatientProfilePage';
 import { PatientQueuePage } from '../pages/PatientQueuePage';
 import { PatientRecordsPage } from '../pages/PatientRecordsPage';
 import { PatientSchedulesPage } from '../pages/PatientSchedulesPage';
+
 import { getRoleHomePath } from './rolePaths';
 
 function HomeRedirect() {
@@ -52,6 +61,8 @@ export const router = createBrowserRouter([
     path: '/login',
     element: <LoginPage />,
   },
+
+  // 病患端
   {
     path: '/patient',
     element: (
@@ -98,6 +109,8 @@ export const router = createBrowserRouter([
       },
     ],
   },
+
+  // 櫃檯端
   {
     path: '/counter',
     element: (
@@ -110,8 +123,30 @@ export const router = createBrowserRouter([
         index: true,
         element: <CounterHomePage />,
       },
+      {
+        path: 'patients',
+        element: <CounterPatientsPage />,
+      },
+      {
+        path: 'appointments',
+        element: <CounterAppointmentsPage />,
+      },
+      {
+        path: 'walk-in-booking',
+        element: <CounterWalkInBookingPage />,
+      },
+      {
+        path: 'schedules',
+        element: <CounterSchedulesPage />,
+      },
+      {
+        path: 'payments',
+        element: <CounterPaymentsPage />,
+      },
     ],
   },
+
+  // 醫師端
   {
     path: '/doctor',
     element: (
@@ -126,6 +161,8 @@ export const router = createBrowserRouter([
       },
     ],
   },
+
+  // 管理員端
   {
     path: '/admin',
     element: (
@@ -140,6 +177,7 @@ export const router = createBrowserRouter([
       },
     ],
   },
+
   {
     path: '*',
     element: <Navigate to="/" replace />,

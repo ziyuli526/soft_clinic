@@ -7,10 +7,14 @@ import {
   HomeOutlined,
   UnorderedListOutlined,
   UserOutlined,
+  UserAddOutlined,
+  DollarOutlined,
 } from '@ant-design/icons';
+
 import type { UserRole } from '../types/auth';
 
 export const ROLE_MENUS: Record<UserRole, NonNullable<MenuProps['items']>> = {
+  // 病患端
   patient: [
     {
       key: '/patient',
@@ -48,13 +52,42 @@ export const ROLE_MENUS: Record<UserRole, NonNullable<MenuProps['items']>> = {
       icon: <UserOutlined />,
     },
   ],
+
+  // 櫃檯端
   counter: [
     {
       key: '/counter',
       label: '櫃檯首頁',
       icon: <HomeOutlined />,
     },
+    {
+      key: '/counter/patients',
+      label: '病患查詢與建檔',
+      icon: <UserOutlined />,
+    },
+    {
+      key: '/counter/appointments',
+      label: '掛號管理',
+      icon: <UnorderedListOutlined />,
+    },
+    {
+      key: '/counter/walk-in-booking',
+      label: '現場掛號',
+      icon: <UserAddOutlined />,
+    },
+    {
+      key: '/counter/schedules',
+      label: '門診時段查詢',
+      icon: <CalendarOutlined />,
+    },
+    {
+      key: '/counter/payments',
+      label: '收費管理',
+      icon: <DollarOutlined />,
+    },
   ],
+
+  // 醫師端
   doctor: [
     {
       key: '/doctor',
@@ -62,6 +95,8 @@ export const ROLE_MENUS: Record<UserRole, NonNullable<MenuProps['items']>> = {
       icon: <HomeOutlined />,
     },
   ],
+
+  // 管理員端
   admin: [
     {
       key: '/admin',
