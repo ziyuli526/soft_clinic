@@ -4,6 +4,7 @@
 
 | 資料夾 | 內容 |
 |---|---|
+| `frontend/` | React 18、TypeScript、Vite、antd 5 |
 | `backend/` | REST API（Flask 3、PyMySQL、bcrypt、PyJWT），全部掛在 `/api` 底下 |
 | `db/` | `schema.sql` 建表、`seed.sql` 初始資料、`demo.sql` 展示資料 |
 | `docs/spec.md` | 規格：畫面、資料表、API、錯誤代碼、狀態轉換 |
@@ -30,3 +31,15 @@ cp db.ini.example db.ini                              # 依自己的資料庫修
 ```
 
 測試帳號密碼皆為 `Passw0rd!`：`admin@clinic.test`、`counter@clinic.test`、`doctor1@clinic.test`～`doctor3@clinic.test`、`patient01@example.com`、`patient02@example.com`。
+
+## 前端
+
+需要 Node.js 20 以上。先照上一節啟動後端（port 5000），再：
+
+```bash
+cd frontend
+npm install
+npm run dev                                           # http://localhost:5173
+```
+
+開發時 `vite.config.ts` 把 `/api` 轉給 `http://127.0.0.1:5000`，不需要另外設定 `.env`。
