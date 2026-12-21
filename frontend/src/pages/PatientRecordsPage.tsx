@@ -118,9 +118,9 @@ export function PatientRecordsPage() {
                       columns={[
                         { title: '藥品名稱', dataIndex: 'name' },
                         { title: '用法用量', dataIndex: 'dosage' },
-                        { title: '天數', dataIndex: 'days', render: (v: number) => `${v} 天` },
-                        { title: '單位', dataIndex: 'unit' },
-                        { title: '單價', dataIndex: 'unit_price', render: (v: string) => `NT$ ${v}` },
+                        { title: '天數', dataIndex: 'days', className: 'nowrap', render: (v: number) => `${v} 天` },
+                        { title: '單位', dataIndex: 'unit', className: 'nowrap' },
+                        { title: '單價', dataIndex: 'unit_price', className: 'nowrap', render: (v: string) => `NT$ ${v}` },
                       ]}
                     />
                   </div>

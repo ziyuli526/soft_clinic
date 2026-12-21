@@ -3,6 +3,7 @@ import {
     Button,
     Card,
     DatePicker,
+    Grid,
     Modal,
     Select,
     Space,
@@ -41,6 +42,7 @@ const METHOD_LABELS: Record<PaymentMethod, string> = {
 };
 
 export default function CounterPaymentsPage() {
+    const screens = Grid.useBreakpoint();
     const [payments, setPayments] = useState<StaffPayment[]>([]);
     const [loading, setLoading] = useState(false);
     const [collectingId, setCollectingId] = useState<number | null>(null);
@@ -200,7 +202,7 @@ export default function CounterPaymentsPage() {
             title: '操作',
             key: 'action',
             width: 120,
-            fixed: 'right',
+            fixed: screens.md ? 'right' : undefined,
             render: (_, record) =>
                 record.status === 'unpaid' ? (
                     <Button

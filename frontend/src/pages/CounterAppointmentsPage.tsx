@@ -3,6 +3,7 @@ import {
     Button,
     Card,
     DatePicker,
+    Grid,
     Modal,
     Select,
     Space,
@@ -27,6 +28,7 @@ import {
 import type { StaffAppointment } from '../types/staff';
 
 export function CounterAppointmentsPage() {
+    const screens = Grid.useBreakpoint();
     const [appointments, setAppointments] = useState<StaffAppointment[]>([]);
     const [loading, setLoading] = useState(false);
     const [date, setDate] = useState(dayjs());
@@ -132,7 +134,7 @@ export function CounterAppointmentsPage() {
         {
             title: '操作',
             key: 'actions',
-            fixed: 'right',
+            fixed: screens.md ? 'right' : undefined,
             width: 230,
             render: (_, record) => (
                 <Space wrap>
