@@ -1821,6 +1821,6 @@ if __name__ == '__main__':
     if CLOCK:
         print('🕒 已固定現在時間為 %s（CLINIC_NOW）' % CLOCK)
     host = os.environ.get('API_HOST', '0.0.0.0')
-    port = int(os.environ.get('API_PORT', '5000'))
+    port = int(os.environ.get('API_PORT', '5001'))
     print('Clinic API → http://%s:%d/api   資料庫 %s@%s:%d/%s' % (host, port, DB_USER, DB_HOST, DB_PORT, DB_NAME))
     app.run(host=host, port=port, debug=False, threaded=True)
