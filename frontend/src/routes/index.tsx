@@ -15,6 +15,7 @@ import { CounterHomePage } from '../pages/CounterHomePage';
 import { DoctorHomePage } from '../pages/DoctorHomePage';
 import { DoctorClinicPage } from '../pages/DoctorClinicPage';
 import { LoginPage } from '../pages/LoginPage';
+import { RegisterPage } from '../pages/RegisterPage';
 
 import { CounterPatientsPage } from '../pages/CounterPatientsPage';
 import { CounterAppointmentsPage } from '../pages/CounterAppointmentsPage';
@@ -67,6 +68,10 @@ export const router = createBrowserRouter([
   {
     path: '/login',
     element: <LoginPage />,
+  },
+  {
+    path: '/register',
+    element: <RegisterPage />,
   },
 
   // 病患端

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Alert, Button, Card, Form, Input, Spin, Typography } from 'antd';
-import { Navigate, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { getRoleHomePath } from '../routes/rolePaths';
 import { ApiError } from '../types/api';
@@ -109,6 +109,10 @@ export function LoginPage() {
             </Button>
           </Form.Item>
         </Form>
+
+        <div style={{ textAlign: 'center', marginTop: 16 }}>
+          還沒有帳號？<Link to="/register">病患註冊</Link>
+        </div>
       </Card>
     </div>
   );
