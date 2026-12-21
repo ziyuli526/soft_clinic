@@ -7,7 +7,7 @@
   1. 重建資料庫並載入 schema / seed / demo，再灌入大量病患、排班、掛號、繳費與通知。
   2. 每個案例先刪掉該查詢使用的索引（以及依賴它的外鍵），執行 EXPLAIN 並量測執行時間。
   3. 用 db/schema.sql 中相同定義的 CREATE INDEX 建回索引，再量一次。
-結果輸出到終端機，並寫入 docs/perf/explain_results.md。
+結果輸出到終端機，並寫入 docs/perf_results.md。
 """
 import random
 import statistics
@@ -20,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from db import connect, load_config  # noqa: E402
 from scripts.load_demo import load  # noqa: E402
 
-OUT = Path(__file__).resolve().parents[2] / "docs" / "perf" / "explain_results.md"
+OUT = Path(__file__).resolve().parents[2] / "docs" / "perf_results.md"
 
 PATIENTS = 30_000
 DAYS = 1_000             # 往前推的天數；每位醫師每天三診
