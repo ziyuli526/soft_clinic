@@ -34,9 +34,10 @@ def test_list_default_week(client):
     assert keys == sorted(keys)
     first = data[0]
     assert first["schedule_date"] == day(0) and first["session_period"] == "morning"
-    assert first["doctor"] == {"doctor_id": 1, "name": first["doctor"]["name"]}
+    assert first["doctor"] == {"doctor_id": 1, "name": first["doctor"]["name"], "title": "主治醫師"}
     assert first["department"]["dept_id"] == 1
     assert first["booked_count"] == 3 and first["checked_in_count"] == 0 and first["is_active"] == 1
+    assert first["remaining"] == 27 and first["waiting"] == 0 and first["current_no"] is None
 
 
 def test_list_filters_and_ended(client, set_now):

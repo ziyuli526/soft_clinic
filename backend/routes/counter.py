@@ -234,7 +234,7 @@ def list_payments():
     )
     total = fetch_one(f"SELECT COUNT(*) AS n {base}{cond}", args)["n"]
     rows = fetch_all(
-        "SELECT p.payment_id, p.appt_id, p.amount, p.status, p.method, p.paid_at, "
+        "SELECT p.payment_id, p.appt_id, a.queue_no, p.amount, p.status, p.method, p.paid_at, "
         f"pu.name AS patient_name, s.schedule_date, s.session_period, dep.name AS dept_name, "
         f"{DRUG_FEE_SQL} AS drug_fee {base}{cond} "
         f"ORDER BY s.schedule_date, {clock.session_order()}, p.payment_id LIMIT %s OFFSET %s",
@@ -244,7 +244,7 @@ def list_payments():
     for r in rows:
         fee = split_amount(r["amount"], r["drug_fee"])
         data.append({
-            "payment_id": r["payment_id"], "appt_id": r["appt_id"],
+            "payment_id": r["payment_id"], "appt_id": r["appt_id"], "queue_no": r["queue_no"],
             "patient": {"name": r["patient_name"]},
             "schedule": {"schedule_date": r["schedule_date"], "session_period": r["session_period"],
                          "department": {"name": r["dept_name"]}},
