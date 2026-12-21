@@ -1,4 +1,3 @@
-import { useCallback, useEffect, useState } from 'react';
 import {
   Alert,
   Button,
@@ -15,46 +14,22 @@ import {
 import { CalendarOutlined, ReloadOutlined, UnorderedListOutlined } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
-import { getAppointmentDetail, getMyAppointments } from '../services/clinic';
-import { ApiError } from '../types/api';
+import { WaitEstimate } from '../components/WaitEstimate';
+import { useActiveAppointments } from '../hooks/useActiveAppointments';
 import {
   APPT_STATUS_COLORS,
   APPT_STATUS_LABELS,
   SESSION_HOURS_LABELS,
   SESSION_LABELS,
-  type PatientAppointmentDetail,
 } from '../types/clinic';
 
 const { Title, Text } = Typography;
-
-const ACTIVE_STATUSES = new Set(['booked', 'checked_in', 'in_consultation']);
 
 export function PatientHomePage() {
   const { user } = useAuth();
   const navigate = useNavigate();
 
-  const [activeAppointments, setActiveAppointments] = useState<PatientAppointmentDetail[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
-
-  const loadData = useCallback(async () => {
-    setLoading(true);
-    setErrorMessage(null);
-    try {
-      const res = await getMyAppointments();
-      const targets = res.data.filter((a) => ACTIVE_STATUSES.has(a.status));
-      const details = await Promise.all(targets.map((a) => getAppointmentDetail(a.appt_id)));
-      setActiveAppointments(details);
-    } catch (error) {
-      setErrorMessage(error instanceof ApiError ? error.message : '無法取得掛號與候診資訊');
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    void loadData();
-  }, [loadData]);
+  const { items: activeAppointments, loading, errorMessage, reload: loadData } = useActiveAppointments(true);
 
   if (!user) return null;
 
@@ -165,6 +140,7 @@ export function PatientHomePage() {
                         <Statistic title="前方人數" value={item.ahead} suffix="人" />
                       </Col>
                     </Row>
+                    <WaitEstimate item={item} />
                   </Space>
                 </Card>
               </Col>

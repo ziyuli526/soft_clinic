@@ -101,6 +101,20 @@ export interface PatientAppointment {
 
 export interface PatientAppointmentDetail extends PatientAppointment {
   ahead: number;
+  /** 預估還要等幾分鐘；不是今天、已結束、樣本不足或已叫號時為 null（spec 6.7 第 29 項） */
+  estimated_wait_minutes: number | null;
+  estimated_call_at: string | null;
+}
+
+/** GET /queue/today：叫號看板的一診 */
+export interface QueueBoardItem {
+  schedule_id: number;
+  session_period: SessionPeriod;
+  department: { name: string };
+  doctor: { name: string };
+  current_no: number | null;
+  called_at: string | null;
+  waiting: number;
 }
 
 export interface QueueProgress {

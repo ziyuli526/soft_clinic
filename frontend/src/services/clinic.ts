@@ -11,6 +11,7 @@ import type {
   PatientAppointment,
   PatientAppointmentDetail,
   PatientProfile,
+  QueueBoardItem,
   QueueProgress,
   Schedule,
   ScheduleQueryParams,
@@ -97,5 +98,16 @@ export async function getProfile(): Promise<PatientProfile> {
 
 export async function updateProfile(payload: UpdateProfileRequest): Promise<PatientProfile> {
   const { data } = await api.put<PatientProfile>('/profile', payload);
+  return data;
+}
+
+/** 後端現在時間（含 db.ini 的 fake_now），格式 YYYY-MM-DD HH:mm:ss。判斷「今天」一律用它，不用瀏覽器時間。 */
+export async function getServerNow(): Promise<string> {
+  const { data } = await api.get<{ status: string; now: string }>('/health');
+  return data.now;
+}
+
+export async function getQueueBoard(): Promise<ListResponse<QueueBoardItem>> {
+  const { data } = await api.get<ListResponse<QueueBoardItem>>('/queue/today');
   return data;
 }

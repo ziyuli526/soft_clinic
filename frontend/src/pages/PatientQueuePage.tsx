@@ -1,4 +1,3 @@
-import { useCallback, useEffect, useState } from 'react';
 import {
   Alert,
   Button,
@@ -14,46 +13,20 @@ import {
 } from 'antd';
 import { CalendarOutlined, ReloadOutlined } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
-import { getAppointmentDetail, getMyAppointments } from '../services/clinic';
-import { ApiError } from '../types/api';
+import { WaitEstimate } from '../components/WaitEstimate';
+import { useActiveAppointments } from '../hooks/useActiveAppointments';
 import {
   APPT_STATUS_COLORS,
   APPT_STATUS_LABELS,
   SESSION_HOURS_LABELS,
   SESSION_LABELS,
-  type PatientAppointmentDetail,
 } from '../types/clinic';
 
 const { Title, Text } = Typography;
 
-const ACTIVE_STATUSES = new Set(['booked', 'checked_in', 'in_consultation']);
-
 export function PatientQueuePage() {
   const navigate = useNavigate();
-
-  const [items, setItems] = useState<PatientAppointmentDetail[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
-
-  const loadQueue = useCallback(async () => {
-    setLoading(true);
-    setErrorMessage(null);
-    try {
-      const res = await getMyAppointments();
-      const targets = res.data.filter((a) => ACTIVE_STATUSES.has(a.status));
-      const details = await Promise.all(targets.map((a) => getAppointmentDetail(a.appt_id)));
-      setItems(details);
-    } catch (error) {
-      setErrorMessage(error instanceof ApiError ? error.message : '無法取得候診進度');
-      setItems([]);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    void loadQueue();
-  }, [loadQueue]);
+  const { items, loading, errorMessage, updatedAt, reload: loadQueue } = useActiveAppointments(true);
 
   return (
     <Space direction="vertical" size="middle" style={{ width: '100%' }}>
@@ -63,7 +36,10 @@ export function PatientQueuePage() {
             <Title level={4} style={{ margin: 0 }}>
               候診進度
             </Title>
-            <Text type="secondary">顯示目前進行中掛號之號碼、目前叫號及前方人數</Text>
+            <Text type="secondary">
+              顯示今天起進行中掛號之號碼、目前叫號及前方人數，每 15 秒自動更新
+              {updatedAt ? `（最後更新 ${updatedAt}）` : ''}
+            </Text>
           </Col>
           <Col xs={24} sm="auto">
             <Button icon={<ReloadOutlined />} onClick={() => void loadQueue()} loading={loading}>
@@ -141,6 +117,7 @@ export function PatientQueuePage() {
                         <Statistic title="前方人數" value={item.ahead} suffix="人" />
                       </Col>
                     </Row>
+                    <WaitEstimate item={item} />
                   </Space>
                 </Card>
               </Col>
