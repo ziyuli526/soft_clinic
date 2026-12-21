@@ -10,7 +10,7 @@ database = clinic
 ; 正式環境改成隨機長字串（deploy/setup_ec2.sh 會自動產生並寫入）
 jwt_secret = dev-secret-change-me-in-production-0000
 token_days = 7
-; 反向代理層數，用來還原使用者 IP（登入失敗節流）。本機直連為 0；正式環境 CloudFront → nginx 為 2
+; 反向代理層數，用來還原使用者 IP（登入失敗節流）。本機直連為 0；正式環境 API Gateway → nginx 為 1
 proxy_hops = 0
 ; 掛號費（元）
 registration_fee = 150
