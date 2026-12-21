@@ -681,4 +681,4 @@ API 以資源名稱為路徑；無前綴的端點給病患與公開查詢，/sta
 | 2026-12-11 | 安全（6.2、6.7、6.9） | 資安測試打穿四項後補強：失敗次數節流（新增 TOO_MANY_ATTEMPTS 429）、權杖加 pwv 使改密碼後舊權杖失效（PUT /auth/password 回傳新 token）、登入不存在帳號也跑 bcrypt；db.ini 新增 proxy_hops。上線後既有權杖需重新登入 |
 | 2026-12-17 | 功能（3.1、6.3、6.7、6.7.1 #29、#30） | 新增候診室叫號看板（公開頁面 /board、GET /queue/today、語音叫號）與預估候診時間（GET /appointments/{id} 的 estimated_wait_minutes） |
 | 2026-12-17 | 修正（6.4、6.6、6.7.1 #27） | 已結束的門診不能停診（SCHEDULE_CLOSED）；醫師查過往病歷時已取消的掛號不算；GET /health 檢查資料庫 |
-| 2026-12-21 | 部署（6.9） | Learner Lab 不允許 CloudFront，對外入口改為 API Gateway HTTP API → EC2 nginx（同時提供前端與 /api）→ RDS；以 X-Origin-Verify 共用密鑰防止直連 EC2，proxy_hops 改為 1。步驟見 deploy/README.md |
+| 2026-12-21 | 部署（6.9） | Learner Lab 不允許 CloudFront，對外入口改為 API Gateway HTTP API → EC2 nginx（同時提供前端與 /api）→ RDS；以 X-Origin-Verify 共用密鑰防止直連 EC2，proxy_hops 改為 1。一個指令部署：bash deploy/provision.sh（見 deploy/README.md） |
