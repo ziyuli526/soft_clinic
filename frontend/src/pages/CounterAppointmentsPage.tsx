@@ -67,9 +67,13 @@ export function CounterAppointmentsPage() {
             okText: '確定',
             cancelText: '取消',
             onOk: async () => {
-                await action();
-                message.success(successText);
-                await loadAppointments();
+                try {
+                    await action();
+                    message.success(successText);
+                    await loadAppointments();
+                } catch (error) {
+                    message.error(error instanceof Error ? error.message : '操作失敗，請稍後再試');
+                }
             },
         });
     };
