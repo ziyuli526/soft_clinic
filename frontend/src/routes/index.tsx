@@ -5,6 +5,12 @@ import { useAuth } from '../hooks/useAuth';
 import { AppLayout } from '../layouts/AppLayout';
 
 import { AdminHomePage } from '../pages/AdminHomePage';
+import { AdminDepartmentsPage } from '../pages/AdminDepartmentsPage';
+import { AdminDoctorsPage } from '../pages/AdminDoctorsPage';
+import { AdminSchedulesPage } from '../pages/AdminSchedulesPage';
+import { AdminUsersPage } from '../pages/AdminUsersPage';
+import { AdminMedicinesPage } from '../pages/AdminMedicinesPage';
+import { AdminDashboardPage } from '../pages/AdminDashboardPage';
 import { CounterHomePage } from '../pages/CounterHomePage';
 import { DoctorHomePage } from '../pages/DoctorHomePage';
 import { DoctorClinicPage } from '../pages/DoctorClinicPage';
@@ -179,6 +185,30 @@ export const router = createBrowserRouter([
       {
         index: true,
         element: <AdminHomePage />,
+      },
+      {
+        path: 'departments',
+        element: <AdminDepartmentsPage />,
+      },
+      {
+        path: 'doctors',
+        element: <AdminDoctorsPage />,
+      },
+      {
+        path: 'schedules',
+        element: <AdminSchedulesPage />,
+      },
+      {
+        path: 'users',
+        element: <AdminUsersPage />,
+      },
+      {
+        path: 'medicines',
+        element: <AdminMedicinesPage />,
+      },
+      {
+        path: 'dashboard',
+        element: <AdminDashboardPage />,
       },
     ],
   },

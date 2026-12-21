@@ -9,6 +9,10 @@ import {
   UserOutlined,
   UserAddOutlined,
   DollarOutlined,
+  TeamOutlined,
+  MedicineBoxOutlined,
+  ScheduleOutlined,
+  BarChartOutlined,
 } from '@ant-design/icons';
 
 import type { UserRole } from '../types/auth';
@@ -107,6 +111,36 @@ export const ROLE_MENUS: Record<UserRole, NonNullable<MenuProps['items']>> = {
       key: '/admin',
       label: '管理員首頁',
       icon: <HomeOutlined />,
+    },
+    {
+      key: '/admin/departments',
+      label: '科別管理',
+      icon: <TeamOutlined />,
+    },
+    {
+      key: '/admin/doctors',
+      label: '醫師管理',
+      icon: <MedicineBoxOutlined />,
+    },
+    {
+      key: '/admin/schedules',
+      label: '門診排班管理',
+      icon: <ScheduleOutlined />,
+    },
+    {
+      key: '/admin/users',
+      label: '帳號管理',
+      icon: <UserOutlined />,
+    },
+    {
+      key: '/admin/medicines',
+      label: '藥品管理',
+      icon: <MedicineBoxOutlined />,
+    },
+    {
+      key: '/admin/dashboard',
+      label: '統計儀表板',
+      icon: <BarChartOutlined />,
     },
   ],
 };
