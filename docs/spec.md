@@ -371,7 +371,7 @@ API 以資源名稱為路徑；無前綴的端點給病患與公開查詢，/sta
 
 | **項目** | **規定** |
 |----|----|
-| Base URL | 正式環境 https://\<CloudFront 網域\>/api；本機開發 http://localhost:5000/api |
+| Base URL | 正式環境 https://\<API Gateway 網域\>/api；本機開發 http://localhost:5000/api |
 | 資料格式 | 請求與回應一律為 JSON（Content-Type: application/json; charset=utf-8） |
 | 認證方式 | 登入後取得權杖，之後需登入的請求都在標頭加上 Authorization: Bearer \<token\>。權杖只含 user_id 與到期時間，有效 7 天；登出時由前端刪除權杖。 |
 | HTTP 方法 | GET 查詢；POST 新增資源，或每次呼叫結果都不同的動作（叫號）；PUT 修改資源或狀態轉換；DELETE 刪除。 |
@@ -654,20 +654,21 @@ API 以資源名稱為路徑；無前綴的端點給病患與公開查詢，/sta
 
 | **威脅** | **對策** |
 |----|----|
-| 冒用他人身分 | HS256 權杖，payload 只有 user_id、pwv（密碼版本）與到期時間；密鑰存於 AWS Parameter Store，部署時寫入 db.ini，不進版控 |
+| 冒用他人身分 | HS256 權杖，payload 只有 user_id、pwv（密碼版本）與到期時間；密鑰由 setup_ec2.sh 隨機產生並寫入伺服器上的 db.ini（權限 600），不進版控 |
 | 停用或降級後仍能操作 | 角色與 is_active 不寫進權杖，require_auth() 每次從資料庫重讀，立即生效 |
 | 存取他人資料（IDOR） | 6.4 的擁有權檢查；病患編號由權杖推得，不採用前端傳入的值 |
 | 竄改金額 | 應收金額由後端依掛號費與處方計算，前端只能送付款方式 |
 | SQL 注入 | 所有 SQL 一律使用預備陳述式 |
 | 密碼外洩 | bcrypt 雜湊；password_hash 為 NULL 的帳號不能登入 |
 | 重複送出與併發 | 門診列鎖、條件式 UPDATE、唯一約束三層防護 |
-| 權杖被側錄 | 使用者一律經 CloudFront 以 HTTPS 連線，HTTP 自動轉址到 HTTPS |
+| 權杖被側錄 | 使用者一律經 API Gateway 以 HTTPS 連線（execute-api 網域只提供 HTTPS） |
 | 資料庫被直接連線 | RDS 不開放公網；安全群組只允許 API 伺服器的安全群組連 3306 |
 | 冒領現場建檔資料 | 綁定既有病患資料須身分證號與生日同時相符；同一身分證號 24 小時內綁定失敗 5 次、同一 IP 失敗 20 次即鎖定，鎖定期間生日正確也回 TOO_MANY_ATTEMPTS |
-| 暴力猜密碼、撞庫 | 同一 email 15 分鐘內登入失敗 10 次、同一 IP 失敗 30 次即鎖定；同一帳號舊密碼輸入錯誤 5 次即鎖定修改密碼。鎖定期間正確密碼也回 TOO_MANY_ATTEMPTS。計數存於各 worker 記憶體，使用者 IP 由 db.ini 的 proxy_hops 還原（本機 0、正式環境 2），還原不到時不做 IP 節流 |
+| 暴力猜密碼、撞庫 | 同一 email 15 分鐘內登入失敗 10 次、同一 IP 失敗 30 次即鎖定；同一帳號舊密碼輸入錯誤 5 次即鎖定修改密碼。鎖定期間正確密碼也回 TOO_MANY_ATTEMPTS。計數存於各 worker 記憶體，使用者 IP 由 API Gateway 以 X-Client-IP 帶入、nginx 轉成 X-Forwarded-For，db.ini 的 proxy_hops 還原（本機 0、正式環境 1），還原不到時不做 IP 節流；API Gateway 另有整體節流（每秒 50、突發 100） |
 | 權杖外洩後改密碼仍可用 | 權杖帶 pwv = HMAC(jwt_secret, password_hash) 前 16 碼，require_auth() 每次比對；改密碼後舊權杖一律 UNAUTHORIZED |
 | 由回應時間推斷 email 是否註冊 | 帳號不存在或沒有密碼時仍執行一次 bcrypt，回應時間與密碼錯誤相同 |
-| 伺服器被入侵 | EC2 只開 80 埠且只收 CloudFront 來源；不開 SSH，管理改用 Session Manager |
+| 伺服器被入侵、繞過 HTTPS 入口 | API Gateway 轉發時帶共用密鑰 X-Origin-Verify，nginx 不符即回 403，直連 EC2 無法使用；SSH 只開放給管理者 IP |
+| 跨網域呼叫（CORS） | 前端與 API 由同一網域提供，前端呼叫相對路徑 /api，不開放跨網域存取，因此不設定 CORS |
 
 
 # 實作調整
@@ -680,3 +681,4 @@ API 以資源名稱為路徑；無前綴的端點給病患與公開查詢，/sta
 | 2026-12-11 | 安全（6.2、6.7、6.9） | 資安測試打穿四項後補強：失敗次數節流（新增 TOO_MANY_ATTEMPTS 429）、權杖加 pwv 使改密碼後舊權杖失效（PUT /auth/password 回傳新 token）、登入不存在帳號也跑 bcrypt；db.ini 新增 proxy_hops。上線後既有權杖需重新登入 |
 | 2026-12-17 | 功能（3.1、6.3、6.7、6.7.1 #29、#30） | 新增候診室叫號看板（公開頁面 /board、GET /queue/today、語音叫號）與預估候診時間（GET /appointments/{id} 的 estimated_wait_minutes） |
 | 2026-12-17 | 修正（6.4、6.6、6.7.1 #27） | 已結束的門診不能停診（SCHEDULE_CLOSED）；醫師查過往病歷時已取消的掛號不算；GET /health 檢查資料庫 |
+| 2026-12-21 | 部署（6.9） | Learner Lab 不允許 CloudFront，對外入口改為 API Gateway HTTP API → EC2 nginx（同時提供前端與 /api）→ RDS；以 X-Origin-Verify 共用密鑰防止直連 EC2，proxy_hops 改為 1。步驟見 deploy/README.md |

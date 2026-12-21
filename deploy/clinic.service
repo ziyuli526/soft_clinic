@@ -1,0 +1,24 @@
+# systemd unit：以 gunicorn 執行 Flask 後端，只聽 127.0.0.1:8000（對外由 nginx :80 轉入）。
+# 由 setup_ec2.sh 安裝到 /etc/systemd/system/clinic.service。
+# 常用指令：
+#   sudo systemctl status clinic         看狀態
+#   sudo systemctl restart clinic        改程式或 db.ini 後重啟
+#   sudo journalctl -u clinic -n 100     看最近 100 行日誌（含 Python 例外）
+[Unit]
+Description=Clinic registration API (gunicorn + Flask)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/opt/clinic/backend
+Environment=CLINIC_CONFIG=/opt/clinic/backend/db.ini
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/clinic/venv/bin/gunicorn -w 2 -b 127.0.0.1:8000 --access-logfile - --error-logfile - "app:create_app()"
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

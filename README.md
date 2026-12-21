@@ -2,12 +2,15 @@
 
 診所線上掛號與候診系統（SE 第 6 組）。
 
+線上測試：https://ts9s7ggpgk.execute-api.us-east-1.amazonaws.com/ （帳號見下方「展示帳號」；AWS Learner Lab 未啟動時無法連線）
+
 | 資料夾 | 內容 |
 |---|---|
 | `frontend/` | React 18、TypeScript、Vite、antd 5 |
 | `backend/` | REST API（Flask 3、PyMySQL、bcrypt、PyJWT），全部掛在 `/api` 底下 |
 | `db/` | `schema.sql` 建表、`seed.sql` 初始資料、`demo.sql` 展示資料（資料庫的唯一來源） |
 | `docs/spec.md` | 規格：畫面、資料表、API、錯誤代碼、狀態轉換 |
+| `deploy/` | AWS 部署腳本與步驟（API Gateway → EC2 → RDS），見 `deploy/README.md` |
 | `03_database_dump.sql` | 一鍵匯入的還原檔，由 `backend/scripts/export_dump.py` 從 `db/` 產生，請勿手動修改 |
 
 ## 後端
