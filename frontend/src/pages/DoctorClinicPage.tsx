@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Alert, Button, Card, Empty, Modal, Select, Space, Table, Tag, Typography, message } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import {
@@ -19,6 +20,8 @@ import {
 } from '../services/doctor';
 
 export function DoctorClinicPage() {
+  const [searchParams] = useSearchParams();
+  const requestedScheduleId = Number(searchParams.get('schedule_id')) || undefined;
   const [schedules, setSchedules] = useState<DoctorSchedule[]>([]);
   const [selectedScheduleId, setSelectedScheduleId] = useState<number>();
   const [appointments, setAppointments] = useState<StaffAppointment[]>([]);
@@ -38,11 +41,13 @@ export function DoctorClinicPage() {
         const result = await getMySchedules();
         if (!active) return;
         setSchedules(result.data);
-        setSelectedScheduleId((current) =>
-          current && result.data.some((item) => item.schedule_id === current)
-            ? current
-            : result.data[0]?.schedule_id
-        );
+        // 優先順序：目前選的 → 網址帶的 schedule_id（從醫師首頁進來）→ 第一個還沒結束的門診 → 第一個
+        setSelectedScheduleId((current) => {
+          const exists = (id?: number) => id !== undefined && result.data.some((item) => item.schedule_id === id);
+          if (exists(current)) return current;
+          if (exists(requestedScheduleId)) return requestedScheduleId;
+          return (result.data.find((item) => item.is_active && !item.is_ended) ?? result.data[0])?.schedule_id;
+        });
       } catch (error) {
         if (active) {
           setScheduleError(error instanceof Error ? error.message : '載入門診失敗');
