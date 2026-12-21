@@ -94,6 +94,11 @@ export const ROLE_MENUS: Record<UserRole, NonNullable<MenuProps['items']>> = {
       label: '醫師首頁',
       icon: <HomeOutlined />,
     },
+    {
+      key: '/doctor/clinic',
+      label: '我的門診與候診清單',
+      icon: <CalendarOutlined />,
+    },
   ],
 
   // 管理員端

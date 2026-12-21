@@ -7,6 +7,7 @@ import { AppLayout } from '../layouts/AppLayout';
 import { AdminHomePage } from '../pages/AdminHomePage';
 import { CounterHomePage } from '../pages/CounterHomePage';
 import { DoctorHomePage } from '../pages/DoctorHomePage';
+import { DoctorClinicPage } from '../pages/DoctorClinicPage';
 import { LoginPage } from '../pages/LoginPage';
 
 import { CounterPatientsPage } from '../pages/CounterPatientsPage';
@@ -158,6 +159,10 @@ export const router = createBrowserRouter([
       {
         index: true,
         element: <DoctorHomePage />,
+      },
+      {
+        path: 'clinic',
+        element: <DoctorClinicPage />,
       },
     ],
   },
