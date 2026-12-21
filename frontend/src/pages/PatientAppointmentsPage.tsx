@@ -6,7 +6,6 @@ import {
   Col,
   Empty,
   Modal,
-  Pagination,
   Row,
   Select,
   Space,
@@ -16,6 +15,7 @@ import {
 } from 'antd';
 import { CalendarOutlined, ReloadOutlined } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
+import { ListPager } from '../components/ListPager';
 import { cancelAppointment, getMyAppointments, getServerNow } from '../services/clinic';
 import { ApiError } from '../types/api';
 import {
@@ -222,20 +222,7 @@ export function PatientAppointmentsPage() {
               );
             })}
           </Row>
-          {appointments.length > PAGE_SIZE && (
-            <Pagination
-              style={{ marginTop: 16, textAlign: 'center' }}
-              align="center"
-              current={page}
-              pageSize={PAGE_SIZE}
-              total={appointments.length}
-              onChange={(next) => {
-                setPage(next);
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              showSizeChanger={false}
-            />
-          )}
+          <ListPager page={page} pageSize={PAGE_SIZE} total={appointments.length} onChange={setPage} />
           </>
         )}
       </Card>

@@ -1,0 +1,13 @@
+/* 全域：去掉瀏覽器預設的 body margin，否則 minHeight: 100vh 的頁面會多出 16px 而出現捲軸與白邊 */
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}

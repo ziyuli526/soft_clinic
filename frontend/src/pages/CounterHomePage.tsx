@@ -1,9 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Alert, Button, Card, Descriptions, Space, Table, Tag, Typography } from 'antd';
+import { Alert, Button, Card, Space, Table, Tag, Typography } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
 import { DesktopOutlined, ReloadOutlined } from '@ant-design/icons';
 import { useAuth } from '../hooks/useAuth';
-import { ROLE_LABELS } from '../routes/rolePaths';
 import { getServerNow } from '../services/clinic';
 import { getStaffSchedules } from '../services/staff';
 import { ApiError } from '../types/api';
@@ -102,15 +101,6 @@ export function CounterHomePage() {
             }
           />
         )}
-      </Card>
-
-      <Card title="帳號資料" size="small">
-        <Descriptions column={1} bordered size="small">
-          <Descriptions.Item label="姓名">{user.name}</Descriptions.Item>
-          <Descriptions.Item label="角色">{ROLE_LABELS[user.role]}</Descriptions.Item>
-          <Descriptions.Item label="Email">{user.email ?? '-'}</Descriptions.Item>
-          <Descriptions.Item label="電話">{user.phone ?? '-'}</Descriptions.Item>
-        </Descriptions>
       </Card>
     </Space>
   );

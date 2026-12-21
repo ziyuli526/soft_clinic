@@ -15,6 +15,7 @@ import {
 } from 'antd';
 import { ClearOutlined, SearchOutlined } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
+import { ListPager } from '../components/ListPager';
 import { getDepartments, getDoctors, getSchedules } from '../services/clinic';
 import { ApiError } from '../types/api';
 import {
@@ -28,11 +29,14 @@ import {
 
 const { Title, Text } = Typography;
 
+const SCHEDULE_PAGE_SIZE = 12;
+
 export function PatientSchedulesPage() {
   const navigate = useNavigate();
   const [departments, setDepartments] = useState<Department[]>([]);
   const [doctors, setDoctors] = useState<Doctor[]>([]);
   const [schedules, setSchedules] = useState<Schedule[]>([]);
+  const [page, setPage] = useState(1);
 
   const [deptId, setDeptId] = useState<number | undefined>(undefined);
   const [doctorId, setDoctorId] = useState<number | undefined>(undefined);
@@ -49,6 +53,7 @@ export function PatientSchedulesPage() {
     try {
       const res = await getSchedules(params);
       setSchedules(res.data);
+      setPage(1);
     } catch (error) {
       setErrorMessage(error instanceof ApiError ? error.message : '查詢門診失敗，請稍後再試');
       setSchedules([]);
@@ -225,8 +230,9 @@ export function PatientSchedulesPage() {
         ) : schedules.length === 0 ? (
           <Empty description="查無符合條件的門診時段" />
         ) : (
+          <>
           <Row gutter={[12, 12]}>
-            {schedules.map((s) => {
+            {schedules.slice((page - 1) * SCHEDULE_PAGE_SIZE, page * SCHEDULE_PAGE_SIZE).map((s) => {
               const isFull = s.remaining <= 0;
               return (
                 <Col xs={24} sm={12} md={8} key={s.schedule_id}>
@@ -273,6 +279,8 @@ export function PatientSchedulesPage() {
               );
             })}
           </Row>
+          <ListPager page={page} pageSize={SCHEDULE_PAGE_SIZE} total={schedules.length} onChange={setPage} />
+          </>
         )}
       </Card>
     </Space>

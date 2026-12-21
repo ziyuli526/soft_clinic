@@ -7,6 +7,7 @@ import 'dayjs/locale/zh-tw';
 import { RouterProvider } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
 import { router } from './routes';
+import './index.css';
 
 // 日期選擇器、分頁、表格等元件與 dayjs 的星期、月份都用繁體中文
 dayjs.locale('zh-tw');
