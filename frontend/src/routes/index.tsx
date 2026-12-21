@@ -16,6 +16,7 @@ import { DoctorHomePage } from '../pages/DoctorHomePage';
 import { DoctorClinicPage } from '../pages/DoctorClinicPage';
 import { LoginPage } from '../pages/LoginPage';
 import { RegisterPage } from '../pages/RegisterPage';
+import { QueueBoardPage } from '../pages/QueueBoardPage';
 
 import { CounterPatientsPage } from '../pages/CounterPatientsPage';
 import { CounterAppointmentsPage } from '../pages/CounterAppointmentsPage';
@@ -72,6 +73,11 @@ export const router = createBrowserRouter([
   {
     path: '/register',
     element: <RegisterPage />,
+  },
+  {
+    // 候診室叫號看板：公開頁面，不需登入
+    path: '/board',
+    element: <QueueBoardPage />,
   },
 
   // 病患端
