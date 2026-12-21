@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
+import { KeyOutlined } from '@ant-design/icons';
+import { ChangePasswordModal } from '../components/ChangePasswordModal';
 import {
   Alert,
   Button,
@@ -42,6 +44,7 @@ export function PatientProfilePage() {
   const [saving, setSaving] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
+  const [passwordOpen, setPasswordOpen] = useState(false);
 
   const syncForm = useCallback(
     (data: PatientProfile) => {
@@ -250,6 +253,16 @@ export function PatientProfilePage() {
           </Space>
         )}
       </Card>
+
+      <Card size="small" title="帳號安全">
+        <Space direction="vertical" size="small">
+          <Typography.Text type="secondary">修改密碼後，其他裝置上的登入會失效。</Typography.Text>
+          <Button icon={<KeyOutlined />} onClick={() => setPasswordOpen(true)}>
+            修改密碼
+          </Button>
+        </Space>
+      </Card>
+      <ChangePasswordModal open={passwordOpen} onClose={() => setPasswordOpen(false)} />
     </Space>
   );
 }
