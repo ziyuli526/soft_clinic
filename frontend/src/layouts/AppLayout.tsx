@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import { Button, Drawer, Grid, Layout, Menu, Space, Tag, Typography } from 'antd';
 import {
+  KeyOutlined,
   LogoutOutlined,
   MenuFoldOutlined,
   MenuOutlined,
   MenuUnfoldOutlined,
 } from '@ant-design/icons';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { ChangePasswordModal } from '../components/ChangePasswordModal';
 import { useAuth } from '../hooks/useAuth';
 import { ROLE_MENUS } from '../routes/menuConfig';
 import { ROLE_LABELS } from '../routes/rolePaths';
@@ -23,6 +25,7 @@ export function AppLayout() {
 
   const [collapsed, setCollapsed] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [passwordOpen, setPasswordOpen] = useState(false);
 
   if (!user) {
     return null;
@@ -68,6 +71,13 @@ export function AppLayout() {
       <Tag color="blue" style={{ marginInlineEnd: 0 }}>
         {ROLE_LABELS[user.role]}
       </Tag>
+      {/* 病患在個人資料頁修改密碼；後台人員在這裡 */}
+      {!isPatient && (
+        <Button icon={<KeyOutlined />} onClick={() => setPasswordOpen(true)} size={isTabletOrUp ? 'middle' : 'small'}>
+          {isTabletOrUp ? '修改密碼' : null}
+        </Button>
+      )}
+      <ChangePasswordModal open={passwordOpen} onClose={() => setPasswordOpen(false)} />
       <Button
         icon={<LogoutOutlined />}
         onClick={handleLogout}

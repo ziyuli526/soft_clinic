@@ -3,6 +3,7 @@ import {
     Button,
     Card,
     DatePicker,
+    Grid,
     Modal,
     Select,
     Space,
@@ -41,6 +42,7 @@ const METHOD_LABELS: Record<PaymentMethod, string> = {
 };
 
 export default function CounterPaymentsPage() {
+    const screens = Grid.useBreakpoint();
     const [payments, setPayments] = useState<StaffPayment[]>([]);
     const [loading, setLoading] = useState(false);
     const [collectingId, setCollectingId] = useState<number | null>(null);
@@ -151,6 +153,25 @@ export default function CounterPaymentsPage() {
             width: 110,
         },
         {
+            title: '繳費狀態',
+            dataIndex: 'status',
+            key: 'status',
+            width: 100,
+            render: (value: PaymentStatus) => (
+                <Tag color={value === 'paid' ? 'success' : 'warning'}>
+                    {STATUS_LABELS[value]}
+                </Tag>
+            ),
+        },
+        {
+            title: '付款方式',
+            dataIndex: 'method',
+            key: 'method',
+            width: 110,
+            render: (value: PaymentMethod | null) =>
+                value ? METHOD_LABELS[value] : '—',
+        },
+        {
             title: '掛號費',
             dataIndex: 'registration_fee',
             key: 'registration_fee',
@@ -178,29 +199,10 @@ export default function CounterPaymentsPage() {
             ),
         },
         {
-            title: '付款方式',
-            dataIndex: 'method',
-            key: 'method',
-            width: 110,
-            render: (value: PaymentMethod | null) =>
-                value ? METHOD_LABELS[value] : '—',
-        },
-        {
-            title: '繳費狀態',
-            dataIndex: 'status',
-            key: 'status',
-            width: 100,
-            render: (value: PaymentStatus) => (
-                <Tag color={value === 'paid' ? 'success' : 'warning'}>
-                    {STATUS_LABELS[value]}
-                </Tag>
-            ),
-        },
-        {
             title: '操作',
             key: 'action',
             width: 120,
-            fixed: 'right',
+            fixed: screens.md ? 'right' : undefined,
             render: (_, record) =>
                 record.status === 'unpaid' ? (
                     <Button
@@ -275,7 +277,7 @@ export default function CounterPaymentsPage() {
                     columns={columns}
                     dataSource={payments}
                     loading={loading}
-                    scroll={{ x: 1250 }}
+                    scroll={{ x: 'max-content' }}
                     locale={{
                         emptyText: '目前沒有繳費紀錄',
                     }}

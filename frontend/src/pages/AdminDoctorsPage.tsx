@@ -170,7 +170,7 @@ export function AdminDoctorsPage() {
         confirmLoading={saving}
         okText="儲存"
         cancelText="取消"
-        destroyOnClose
+        destroyOnHidden
       >
         <Form form={form} layout="vertical" onFinish={save}>
           <Form.Item

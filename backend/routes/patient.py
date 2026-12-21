@@ -42,7 +42,7 @@ def create_appointment():
 def list_appointments():
     status = one_of(request.args.get("status") or None, STATUSES, "狀態")
     sql = (
-        f"SELECT a.appt_id, a.queue_no, a.status, q.current_no, {SCHEDULE_BRIEF_COLS} "
+        f"SELECT a.appt_id, a.queue_no, a.status, a.source, a.created_at, q.current_no, {SCHEDULE_BRIEF_COLS} "
         f"FROM appointments a {SCHEDULE_BRIEF_JOIN} "
         "LEFT JOIN queue_status q ON q.schedule_id = a.schedule_id "
         "WHERE a.patient_id = %s"
@@ -54,6 +54,7 @@ def list_appointments():
     rows = fetch_all(sql + f" ORDER BY s.schedule_date DESC, {clock.session_order()} DESC", args)
     return listing([
         {"appt_id": r["appt_id"], "queue_no": r["queue_no"], "status": r["status"],
+         "source": r["source"], "created_at": r["created_at"],
          "current_no": r["current_no"], "schedule": schedule_brief(r)}
         for r in rows
     ])
@@ -64,7 +65,7 @@ def list_appointments():
 def appointment_detail(appt_id):
     _my_appointment(appt_id)
     r = fetch_one(
-        f"SELECT a.appt_id, a.queue_no, a.status, q.current_no, s.doctor_id, {SCHEDULE_BRIEF_COLS} "
+        f"SELECT a.appt_id, a.queue_no, a.status, a.source, a.created_at, q.current_no, s.doctor_id, {SCHEDULE_BRIEF_COLS} "
         f"FROM appointments a {SCHEDULE_BRIEF_JOIN} "
         "LEFT JOIN queue_status q ON q.schedule_id = a.schedule_id WHERE a.appt_id = %s",
         (appt_id,),
@@ -75,6 +76,7 @@ def appointment_detail(appt_id):
         (r["schedule_id"], r["queue_no"]),
     )["n"]
     return {"appt_id": r["appt_id"], "queue_no": r["queue_no"], "status": r["status"],
+            "source": r["source"], "created_at": r["created_at"],
             "current_no": r["current_no"], "ahead": ahead,
             **_estimate(r, ahead),
             "schedule": schedule_brief(r)}

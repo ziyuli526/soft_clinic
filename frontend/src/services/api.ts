@@ -2,7 +2,7 @@ import axios, { AxiosError } from 'axios';
 import { ApiError, type ApiErrorResponse } from '../types/api';
 import { clearToken, getToken } from './token';
 
-const baseURL = import.meta.env.VITE_API_BASE_URL;
+const baseURL = import.meta.env.VITE_API_BASE_URL || '/api';
 
 export const api = axios.create({
   baseURL,

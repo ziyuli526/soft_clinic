@@ -25,7 +25,7 @@ export function ProtectedRoute({ allowedRoles, children }: ProtectedRouteProps) 
           justifyContent: 'center',
         }}
       >
-        <Spin size="large" tip="驗證登入狀態中..." />
+        <Spin size="large" tip="驗證登入狀態中..."><div style={{ minHeight: 80, minWidth: 200 }} /></Spin>
       </div>
     );
   }

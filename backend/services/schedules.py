@@ -18,9 +18,12 @@ _LIST_SQL = (
     "   WHERE a.schedule_id = s.schedule_id AND a.status <> 'cancelled') AS booked_count, "
     "  (SELECT COUNT(*) FROM appointments a "
     "   WHERE a.schedule_id = s.schedule_id AND a.checked_in_at IS NOT NULL AND a.status <> 'cancelled') AS checked_in_count, "
-    "  doc.doctor_id, u.name AS doctor_name, dep.dept_id, dep.name AS dept_name "
+    "  (SELECT COUNT(*) FROM appointments a "
+    "   WHERE a.schedule_id = s.schedule_id AND a.status = 'checked_in') AS waiting, "
+    "  q.current_no, doc.doctor_id, doc.title, u.name AS doctor_name, dep.dept_id, dep.name AS dept_name "
     "FROM schedules s JOIN doctors doc ON doc.doctor_id = s.doctor_id "
     "JOIN users u ON u.user_id = doc.user_id JOIN departments dep ON dep.dept_id = doc.dept_id "
+    "LEFT JOIN queue_status q ON q.schedule_id = s.schedule_id "
 )
 
 
@@ -28,10 +31,12 @@ def _format(r):
     """6.7 GET /staff/schedules 的單筆格式。"""
     return {
         "schedule_id": r["schedule_id"], "schedule_date": r["schedule_date"],
-        "session_period": r["session_period"], "quota": r["quota"], "is_active": r["is_active"],
+        "session_period": r["session_period"], "quota": r["quota"],
+        "remaining": max(r["quota"] - int(r["booked_count"]), 0), "is_active": r["is_active"],
         "is_ended": clock.is_ended(r),
         "booked_count": int(r["booked_count"]), "checked_in_count": int(r["checked_in_count"]),
-        "doctor": {"doctor_id": r["doctor_id"], "name": r["doctor_name"]},
+        "waiting": int(r["waiting"]), "current_no": r["current_no"],
+        "doctor": {"doctor_id": r["doctor_id"], "name": r["doctor_name"], "title": r["title"]},
         "department": {"dept_id": r["dept_id"], "name": r["dept_name"]},
     }
 

@@ -534,11 +534,12 @@ API 以資源名稱為路徑；無前綴的端點給病患與公開查詢，/sta
 |----|----|----|----|
 | POST /auth/register | name, email, password, phone?, id_number?, birthday?, gender?；填 id_number 時 birthday 必填 | 201 {user_id, patient_id} | VALIDATION_ERROR、EMAIL_EXISTS、ID_NUMBER_EXISTS、TOO_MANY_ATTEMPTS |
 | POST /auth/login | email, password | 200 {token, role, user: {user_id, name}} | INVALID_CREDENTIALS、ACCOUNT_DISABLED、TOO_MANY_ATTEMPTS |
+| GET /auth/me | — | 200 {user_id, name, email, role, phone, patient_id, doctor}；patient_id 只有病患有值，其他角色為 null；doctor 只有醫師有值 {doctor_id, title, department: {dept_id, name}}，其他角色為 null | UNAUTHORIZED |
 | PUT /auth/password | old_password, new_password | 200 {message, token}；先前發出的權杖全部失效，前端改用回傳的 token | VALIDATION_ERROR、INVALID_CREDENTIALS、TOO_MANY_ATTEMPTS |
 | GET /schedules | 查詢參數 dept_id?, doctor_id?, date?（預設今天起 7 天） | 200 {data: \[{schedule_id, schedule_date, session_period, quota, remaining, doctor: {doctor_id, name, title}, department: {dept_id, name}}\], total} | VALIDATION_ERROR |
 | POST /appointments | schedule_id | 201 {appt_id, schedule_id, queue_no, status, created_at} | SCHEDULE_CLOSED、SCHEDULE_FULL、DUPLICATE_BOOKING |
-| GET /appointments | 查詢參數 status? | 200 {data: \[{appt_id, queue_no, status, current_no, schedule: {schedule_id, schedule_date, session_period, doctor: {name}, department: {name}}}\], total} | UNAUTHORIZED |
-| GET /appointments/{id} | — | 200 {appt_id, queue_no, status, current_no, ahead, estimated_wait_minutes, estimated_call_at, schedule: {schedule_id, schedule_date, session_period, doctor: {name}, department: {name}}}；ahead = 同診號碼比本人小、狀態為 booked 或 checked_in 的人數 | FORBIDDEN、NOT_FOUND |
+| GET /appointments | 查詢參數 status? | 200 {data: \[{appt_id, queue_no, status, source, created_at, current_no, schedule: {schedule_id, schedule_date, session_period, doctor: {name}, department: {name}}}\], total} | UNAUTHORIZED |
+| GET /appointments/{id} | — | 200 {appt_id, queue_no, status, source, created_at, current_no, ahead, estimated_wait_minutes, estimated_call_at, schedule: {schedule_id, schedule_date, session_period, doctor: {name}, department: {name}}}；ahead = 同診號碼比本人小、狀態為 booked 或 checked_in 的人數 | FORBIDDEN、NOT_FOUND |
 | PUT /appointments/{id}/cancel | — | 200 {appt_id, status, cancelled_at} | FORBIDDEN、INVALID_STATUS、CANCEL_DEADLINE_PASSED |
 | GET /queue/today | — | 200 {data: [{schedule_id, session_period, department: {name}, doctor: {name}, current_no, called_at, waiting}], total} | — |
 | GET /queue/{schedule_id} | — | 200 {schedule_id, current_no, waiting}；waiting = 已報到未叫號人數 | NOT_FOUND |
@@ -550,11 +551,11 @@ API 以資源名稱為路徑；無前綴的端點給病患與公開查詢，/sta
 | POST /staff/queue/{schedule_id}/next | — | 200 {appt_id, queue_no, current_no, patient: {name}} | FORBIDDEN、NOT_TODAY、CONSULTATION_IN_PROGRESS、QUEUE_EMPTY |
 | PUT /staff/appointments/{id}/complete | — | 200 {appt_id, status, completed_at} | FORBIDDEN、INVALID_STATUS |
 | PUT /staff/appointments/{id}/no-show | — | 200 {appt_id, status} | FORBIDDEN、INVALID_STATUS、SCHEDULE_NOT_ENDED |
-| GET /staff/schedules | 查詢參數 date?, doctor_id? | 200 {data: \[{schedule_id, schedule_date, session_period, quota, is_active, booked_count, checked_in_count, doctor: {doctor_id, name}, department: {dept_id, name}}\], total}；booked_count = 未取消掛號數，checked_in_count = 未取消且 checked_in_at 不為 NULL 的掛號數 | FORBIDDEN |
+| GET /staff/schedules | 查詢參數 date?, doctor_id? | 200 {data: \[{schedule_id, schedule_date, session_period, quota, remaining, is_active, booked_count, checked_in_count, waiting, current_no, doctor: {doctor_id, name, title}, department: {dept_id, name}}\], total}；booked_count = 未取消掛號數，remaining = max(quota − booked_count, 0)，checked_in_count = 未取消且 checked_in_at 不為 NULL 的掛號數，waiting = 已報到未叫號人數，current_no 同 GET /queue/{schedule_id} | FORBIDDEN |
 | POST /staff/records | appt_id, diagnosis, notes?, prescriptions: \[{medicine_id, dosage, days}\] | 201 {record_id, appt_id, diagnosis, notes, prescriptions: \[{medicine_id, name, dosage, days, unit_price}\]}；unit_price 由後端帶入藥品目前單價 | INVALID_STATUS、RECORD_EXISTS、VALIDATION_ERROR、FORBIDDEN |
 | PUT /staff/records/{id} | diagnosis?, notes?, prescriptions?（整份取代） | 200 同 POST /staff/records | ALREADY_PAID、VALIDATION_ERROR、FORBIDDEN |
 | GET /records、GET /staff/records?patient_id= | — | 200 {data: \[{record_id, appt_id, diagnosis, notes, created_at, schedule: {schedule_date, session_period, doctor: {name}, department: {name}}, prescriptions: \[{name, dosage, days}\]}\], total} | FORBIDDEN |
-| GET /staff/payments | 查詢參數 status?, date? | 200 {data: \[{payment_id, appt_id, patient: {name}, schedule: {schedule_date, session_period, department: {name}}, registration_fee, drug_fee, amount, status, method, paid_at}\], total}；registration_fee、drug_fee 由後端計算 | FORBIDDEN |
+| GET /staff/payments | 查詢參數 status?, date? | 200 {data: \[{payment_id, appt_id, queue_no, patient: {name}, schedule: {schedule_date, session_period, department: {name}}, registration_fee, drug_fee, amount, status, method, paid_at}\], total}；registration_fee、drug_fee 由後端計算 | FORBIDDEN |
 | PUT /staff/payments/{id} | method | 200 {payment_id, status, method, paid_at} | VALIDATION_ERROR、ALREADY_PAID、NOT_FOUND |
 | GET /staff/dashboard | 查詢參數 from, to（日期） | 200 {total, cancel_rate, online_ratio, avg_wait_minutes, by_department: \[{dept_id, name, count}\], daily: \[{date, count}\]}；候診時間 = called_at − checked_in_at | VALIDATION_ERROR |
 

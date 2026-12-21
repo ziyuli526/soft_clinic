@@ -10,6 +10,21 @@ export interface LoginUser {
   name: string;
 }
 
+export interface RegisterRequest {
+  name: string;
+  email: string;
+  password: string;
+  phone?: string;
+  id_number?: string;
+  birthday?: string;
+  gender?: string;
+}
+
+export interface RegisterResponse {
+  user_id: number;
+  patient_id: number;
+}
+
 export interface LoginResponse {
   token: string;
   role: UserRole;

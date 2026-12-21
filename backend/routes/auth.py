@@ -115,7 +115,20 @@ def login():
 @require_auth
 def me():
     u = g.user
-    return {k: u[k] for k in ("user_id", "name", "email", "role", "phone")}
+    out = {k: u[k] for k in ("user_id", "name", "email", "role", "phone")}
+    patient = fetch_one("SELECT patient_id FROM patient_profiles WHERE user_id = %s", (u["user_id"],)) \
+        if u["role"] == "patient" else None
+    doctor = fetch_one(
+        "SELECT doc.doctor_id, doc.title, dep.dept_id, dep.name AS dept_name FROM doctors doc "
+        "JOIN departments dep ON dep.dept_id = doc.dept_id WHERE doc.user_id = %s",
+        (u["user_id"],),
+    ) if u["role"] == "doctor" else None
+    out["patient_id"] = patient["patient_id"] if patient else None
+    out["doctor"] = {
+        "doctor_id": doctor["doctor_id"], "title": doctor["title"],
+        "department": {"dept_id": doctor["dept_id"], "name": doctor["dept_name"]},
+    } if doctor else None
+    return out
 
 
 @bp.put("/auth/password")

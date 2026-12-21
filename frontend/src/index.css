@@ -1,0 +1,31 @@
+/* 全域：去掉瀏覽器預設的 body margin，否則 minHeight: 100vh 的頁面會多出 16px 而出現捲軸與白邊 */
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.ant-table .nowrap {
+  white-space: nowrap;
+}
+
+/* 手機：卡片標題與右側按鈕放不下時換行，不要把標題截成「今日...」 */
+@media (max-width: 575px) {
+  .ant-card .ant-card-head .ant-card-head-wrapper {
+    flex-wrap: wrap;
+    row-gap: 8px;
+    padding: 10px 0;
+  }
+  .ant-card .ant-card-head .ant-card-head-title {
+    flex: 1 0 auto;
+    white-space: normal;
+    overflow: visible;
+  }
+}

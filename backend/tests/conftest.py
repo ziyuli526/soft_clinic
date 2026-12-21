@@ -10,6 +10,7 @@
     make_appt(status="checked_in", schedule_id=..., patient_id=...)   直接用 SQL 造掛號
 """
 import os
+from pathlib import Path
 from datetime import datetime, time, timedelta
 
 import pytest
@@ -20,6 +21,8 @@ from db import load_config
 from scripts.reset_db import reset
 
 TEST_DB = os.environ.get("CLINIC_TEST_DB", "clinic_test")
+# 測試用固定資料，與 db/seed.sql（展示與部署用）分開，改展示資料不會影響測試
+FIXTURE = Path(__file__).with_name("fixture.sql")
 
 
 def today_at(hh, mm=0):
@@ -28,7 +31,7 @@ def today_at(hh, mm=0):
 
 @pytest.fixture(scope="module")
 def app():
-    reset(load_config(), TEST_DB)
+    reset(load_config(), TEST_DB, seed=FIXTURE)
     app = create_app(mysql={"database": TEST_DB})
     app.config["TESTING"] = True
     app.config["FAKE_NOW"] = today_at(8, 30)

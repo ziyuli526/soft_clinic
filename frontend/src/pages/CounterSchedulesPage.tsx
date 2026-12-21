@@ -213,8 +213,9 @@ export function CounterSchedulesPage() {
                 columns={columns}
                 dataSource={schedules}
                 loading={loading}
-                scroll={{ x: 1200 }}
-                pagination={{ pageSize: 10 }}
+                size="small"
+                scroll={{ x: 'max-content' }}
+                pagination={{ pageSize: 10, hideOnSinglePage: true }}
                 locale={{
                     emptyText: '目前沒有門診排班資料',
                 }}

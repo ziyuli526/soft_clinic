@@ -3,6 +3,7 @@ import {
     Button,
     Card,
     DatePicker,
+    Grid,
     Modal,
     Select,
     Space,
@@ -27,6 +28,7 @@ import {
 import type { StaffAppointment } from '../types/staff';
 
 export function CounterAppointmentsPage() {
+    const screens = Grid.useBreakpoint();
     const [appointments, setAppointments] = useState<StaffAppointment[]>([]);
     const [loading, setLoading] = useState(false);
     const [date, setDate] = useState(dayjs());
@@ -91,6 +93,16 @@ export function CounterAppointmentsPage() {
             key: 'patient',
         },
         {
+            title: '狀態',
+            dataIndex: 'status',
+            key: 'status',
+            render: (value: ApptStatus) => (
+                <Tag color={APPT_STATUS_COLORS[value]}>
+                    {APPT_STATUS_LABELS[value]}
+                </Tag>
+            ),
+        },
+        {
             title: '聯絡電話',
             dataIndex: ['patient', 'phone'],
             key: 'phone',
@@ -120,19 +132,9 @@ export function CounterAppointmentsPage() {
             render: (value: string) => value === 'online' ? '線上掛號' : '現場掛號',
         },
         {
-            title: '狀態',
-            dataIndex: 'status',
-            key: 'status',
-            render: (value: ApptStatus) => (
-                <Tag color={APPT_STATUS_COLORS[value]}>
-                    {APPT_STATUS_LABELS[value]}
-                </Tag>
-            ),
-        },
-        {
             title: '操作',
             key: 'actions',
-            fixed: 'right',
+            fixed: screens.md ? 'right' : undefined,
             width: 230,
             render: (_, record) => (
                 <Space wrap>
@@ -220,7 +222,7 @@ export function CounterAppointmentsPage() {
                 columns={columns}
                 dataSource={appointments}
                 loading={loading}
-                scroll={{ x: 1200 }}
+                scroll={{ x: 'max-content' }}
                 pagination={{
                     current: page,
                     pageSize: 20,

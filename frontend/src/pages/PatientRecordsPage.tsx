@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Alert, Button, Card, Col, Descriptions, Empty, Row, Space, Spin, Table, Typography } from 'antd';
+import { ListPager } from '../components/ListPager';
 import { ReloadOutlined } from '@ant-design/icons';
 import { getMyRecords } from '../services/clinic';
 import { ApiError } from '../types/api';
@@ -11,18 +12,22 @@ import {
 } from '../types/clinic';
 
 const { Title, Text } = Typography;
+
+const RECORD_PAGE_SIZE = 5;
 
 export function PatientRecordsPage() {
   const [records, setRecords] = useState<MedicalRecord[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
+  const [page, setPage] = useState(1);
   const loadRecords = useCallback(async () => {
     setLoading(true);
     setErrorMessage(null);
     try {
       const res = await getMyRecords();
       setRecords(res.data);
+      setPage(1);
     } catch (error) {
       setErrorMessage(error instanceof ApiError ? error.message : '無法取得就診紀錄');
       setRecords([]);
@@ -60,7 +65,7 @@ export function PatientRecordsPage() {
       >
         {loading ? (
           <div style={{ textAlign: 'center', padding: '32px 0' }}>
-            <Spin tip="載入就診紀錄中..." />
+            <Spin tip="載入就診紀錄中..."><div style={{ minHeight: 80, minWidth: 200 }} /></Spin>
           </div>
         ) : errorMessage ? (
           <Alert
@@ -77,7 +82,7 @@ export function PatientRecordsPage() {
           <Empty description="目前尚無就診紀錄" />
         ) : (
           <Space direction="vertical" size="middle" style={{ width: '100%' }}>
-            {records.map((rec) => (
+            {records.slice((page - 1) * RECORD_PAGE_SIZE, page * RECORD_PAGE_SIZE).map((rec) => (
               <Card
                 key={rec.record_id}
                 size="small"
@@ -113,15 +118,16 @@ export function PatientRecordsPage() {
                       columns={[
                         { title: '藥品名稱', dataIndex: 'name' },
                         { title: '用法用量', dataIndex: 'dosage' },
-                        { title: '天數', dataIndex: 'days', render: (v: number) => `${v} 天` },
-                        { title: '單位', dataIndex: 'unit' },
-                        { title: '單價', dataIndex: 'unit_price', render: (v: string) => `NT$ ${v}` },
+                        { title: '天數', dataIndex: 'days', className: 'nowrap', render: (v: number) => `${v} 天` },
+                        { title: '單位', dataIndex: 'unit', className: 'nowrap' },
+                        { title: '單價', dataIndex: 'unit_price', className: 'nowrap', render: (v: string) => `NT$ ${v}` },
                       ]}
                     />
                   </div>
                 )}
               </Card>
             ))}
+            <ListPager page={page} pageSize={RECORD_PAGE_SIZE} total={records.length} onChange={setPage} />
           </Space>
         )}
       </Card>

@@ -1,0 +1,96 @@
+/* 候診室叫號看板：深色底、大字，給候診室電視遠距離閱讀 */
+/* 蓋滿整個視窗（不受 body 預設 margin 影響） */
+.board {
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  background: #0b1f33;
+  color: #e8eef5;
+  padding: 24px 32px 40px;
+  box-sizing: border-box;
+  font-variant-numeric: tabular-nums;
+}
+
+.board-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  padding-bottom: 16px;
+  margin-bottom: 8px;
+}
+
+.board-title { font-size: 32px; font-weight: 700; letter-spacing: 2px; }
+.board-sub { font-size: 16px; opacity: 0.7; margin-top: 2px; }
+.board-clock { font-size: 44px; font-weight: 600; }
+.board-offline { color: #ffb74d; font-size: 16px; }
+
+.board-period {
+  color: #8fb4d9;
+  font-size: 22px;
+  font-weight: 600;
+  margin: 24px 0 12px;
+}
+
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.board-card {
+  background: #13304d;
+  border: 3px solid transparent;
+  border-radius: 12px;
+  padding: 20px 24px;
+  text-align: center;
+  transition: background 0.4s, border-color 0.4s;
+}
+
+.board-card-hot {
+  background: #5c4a00;
+  border-color: #ffd54f;
+  animation: board-pulse 1.2s ease-in-out 4;
+}
+
+@keyframes board-pulse {
+  50% { background: #8a6f00; }
+}
+
+.board-dept { font-size: 30px; font-weight: 700; }
+.board-doctor { font-size: 18px; opacity: 0.8; margin-top: 4px; }
+.board-label { font-size: 16px; opacity: 0.6; margin-top: 16px; }
+.board-no { font-size: 96px; font-weight: 800; line-height: 1.1; color: #ffffff; }
+.board-card-hot .board-no { color: #ffe082; }
+.board-no-idle {
+  font-size: 30px;
+  font-weight: 500;
+  opacity: 0.45;
+  height: 106px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.board-voice-on.ant-btn,
+.board-voice-on.ant-btn:hover {
+  background: #2e7d32 !important;
+  border-color: #2e7d32 !important;
+  color: #fff !important;
+}
+.board-waiting { font-size: 18px; opacity: 0.8; }
+
+.board-empty {
+  font-size: 32px;
+  text-align: center;
+  opacity: 0.7;
+  margin-top: 20vh;
+}
+
+@media (max-width: 600px) {
+  .board { padding: 16px; }
+  .board-clock { font-size: 28px; }
+  .board-no { font-size: 64px; }
+}

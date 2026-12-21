@@ -1,6 +1,11 @@
 import { api } from './api';
 import { clearToken, setToken } from './token';
-import type { CurrentUser, LoginRequest, LoginResponse } from '../types/auth';
+import type { CurrentUser, LoginRequest, LoginResponse, RegisterRequest, RegisterResponse } from '../types/auth';
+
+export async function register(payload: RegisterRequest): Promise<RegisterResponse> {
+  const { data } = await api.post<RegisterResponse>('/auth/register', payload);
+  return data;
+}
 
 export async function login(payload: LoginRequest): Promise<LoginResponse> {
   const { data } = await api.post<LoginResponse>('/auth/login', payload);

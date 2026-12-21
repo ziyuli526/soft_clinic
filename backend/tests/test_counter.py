@@ -364,7 +364,7 @@ def test_payments_list_and_pay(client, counter, sched, make_appt, app):
     assert r.status_code == 200, r.json
     mine = [p for p in r.json["data"] if p["payment_id"] == pay_id][0]
     assert mine == {
-        "payment_id": pay_id, "appt_id": appt_id, "patient": {"name": "陳小華"},
+        "payment_id": pay_id, "appt_id": appt_id, "queue_no": 1, "patient": {"name": "陳小華"},
         "schedule": {"schedule_date": today_at(0).date().isoformat(), "session_period": "afternoon",
                      "department": {"name": "小兒科"}},
         "registration_fee": "150.00", "drug_fee": "18.00", "amount": "168.00",
