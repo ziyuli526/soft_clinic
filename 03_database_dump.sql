@@ -283,6 +283,9 @@ WHERE s.doctor_id = 1 AND s.schedule_date = CURDATE() AND s.session_period = 'mo
 SET @pw = COALESCE(@pw, '$2b$10$2th01YW1HxHWODBteg5mFep3dSz6uyNrOOkFns0jr/yN9TJ.jzDUy');
 
 -- 1. 額外病患 ---------------------------------------------------------------
+-- seed.sql 的帳號（1～10）沒有指定建立時間，改成比所有展示資料都早
+UPDATE users SET created_at = TIMESTAMP(CURDATE() - INTERVAL 90 DAY, '09:00') WHERE user_id <= 10;
+
 INSERT INTO users (user_id, name, email, password_hash, role, phone, created_at) VALUES
   (11, '黃美玲', 'patient04@example.com', @pw,  'patient', '0945111222', CURDATE() - INTERVAL 40 DAY),
   (12, '吳建國', 'patient05@example.com', @pw,  'patient', '0956222333', CURDATE() - INTERVAL 38 DAY),
@@ -343,36 +346,43 @@ CREATE TEMPORARY TABLE demo_appt (
 
 -- 2-1. 過去 14 天的掛號：以 schedule_id 與序號推算，結果固定 --------------------------
 --   每診 2～10 筆（早診多 2 筆）；h 決定狀態與來源：約 12% 取消、7% 未到診、其餘看診完成；約 30% 現場掛號
+--   小兒科只看兒童（病患 12～14，每診最多 3 筆），其他科只看成人（病患 1～11）
+--   沒有帳號的現場建檔病患（4、9、10、14）只能由櫃檯掛號
+--   掛號時間隨號碼遞增（門診前 3 天起，每天 10:15、13:40、16:20、19:50 各一號），取消在掛號後 1～3 小時
 --   看診完成者每 12 分鐘叫一號，報到比叫號早 5～44 分鐘，看診 9 分鐘
 INSERT INTO demo_appt
-SELECT x.schedule_id, x.k + 1, x.patient_id, x.status, x.source,
-       CASE WHEN x.source = 'counter' AND x.status = 'completed' THEN x.called - INTERVAL (x.wait + 2) MINUTE
-            WHEN x.source = 'counter' THEN TIMESTAMP(x.schedule_date - INTERVAL 1 DAY, '10:30')
-            ELSE TIMESTAMP(x.schedule_date - INTERVAL (2 + x.h % 4) DAY, '20:00') + INTERVAL x.h MINUTE END,
+SELECT x.schedule_id, x.k + 1, x.patient_id, x.status,
+       IF(x.h7 < 3 OR x.patient_id IN (4, 9, 10, 14), 'counter', 'online'),
+       x.created,
        IF(x.status = 'completed', x.called - INTERVAL x.wait MINUTE, NULL),
        IF(x.status = 'completed', x.called, NULL),
        IF(x.status = 'completed', x.called + INTERVAL 9 MINUTE, NULL),
-       CASE WHEN x.is_active = 0 THEN TIMESTAMP(x.schedule_date - INTERVAL 1 DAY, '17:30')
-            WHEN x.status = 'cancelled' THEN TIMESTAMP(x.schedule_date - INTERVAL 1 DAY, '18:00') + INTERVAL x.h MINUTE END,
+       CASE WHEN x.is_active = 0 THEN TIMESTAMP(x.schedule_date - INTERVAL 1 DAY, '21:00')
+            WHEN x.status = 'cancelled' THEN x.created + INTERVAL (60 + x.h) MINUTE END,
        IF(x.status = 'completed', IF((x.schedule_id + x.k) % 9 = 0 AND x.schedule_date = CURDATE() - INTERVAL 1 DAY, 'unpaid', 'paid'), NULL),
        IF(x.status = 'completed', ELT(1 + (x.schedule_id + x.k) % 3, 'cash', 'card', 'mobile'), NULL)
 FROM (
   SELECT s.schedule_id, s.schedule_date, s.is_active, k.k,
-         1 + (k.k + s.schedule_id) % 14 AS patient_id,
+         IF(d.dept_id = 3, 12 + (k.k + s.schedule_id) % 3, 1 + (k.k + s.schedule_id) % 11) AS patient_id,
          (s.schedule_id * 31 + k.k * 17) % 100 AS h,
+         ((s.schedule_id * 31 + k.k * 17) * 7) % 10 AS h7,
          5 + ((s.schedule_id * 31 + k.k * 17) * 3) % 40 AS wait,
+         TIMESTAMP(s.schedule_date - INTERVAL (3 - FLOOR(k.k / 4)) DAY,
+                   ELT(1 + k.k % 4, '10:15', '13:40', '16:20', '19:50'))
+           + INTERVAL ((s.schedule_id * 31 + k.k * 17) % 10) MINUTE AS created,
          TIMESTAMP(s.schedule_date, ELT(FIELD(s.session_period, 'morning', 'afternoon', 'evening'), '09:00', '14:00', '18:00'))
            + INTERVAL (k.k * 12) MINUTE AS called,
          CASE WHEN s.is_active = 0 THEN 'cancelled'
               WHEN (s.schedule_id * 31 + k.k * 17) % 100 < 12 THEN 'cancelled'
               WHEN (s.schedule_id * 31 + k.k * 17) % 100 < 19 THEN 'no_show'
-              ELSE 'completed' END AS status,
-         IF(((s.schedule_id * 31 + k.k * 17) * 7) % 10 < 3, 'counter', 'online') AS source
+              ELSE 'completed' END AS status
   FROM schedules s
+  JOIN doctors d ON d.doctor_id = s.doctor_id
   CROSS JOIN (SELECT 0 AS k UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4
               UNION ALL SELECT 5 UNION ALL SELECT 6 UNION ALL SELECT 7 UNION ALL SELECT 8 UNION ALL SELECT 9) k
   WHERE s.schedule_date < CURDATE()
     AND k.k < 2 + (s.schedule_id * 7 + DAYOFMONTH(s.schedule_date)) % 7 + IF(s.session_period = 'morning', 2, 0)
+    AND (d.dept_id <> 3 OR k.k < 3)
 ) x;
 
 -- 2-2. 今天與未來的掛號 ----------------------------------------------------------
@@ -386,35 +396,35 @@ CREATE TEMPORARY TABLE demo_today (
 );
 INSERT INTO demo_today VALUES
   -- 家醫科 張志明 早診：1、2 號看診完成，3 號叫號未到，4 號看診中，5、6 號候診中，7、9 號已預約，8 號已取消
-  (1, 0, 'morning',   1,   1, 'completed',       'online',  2, '20:15', '08:50', '09:02', '09:12', NULL, NULL, 'paid',   'cash'),
-  (1, 0, 'morning',   2,   2, 'completed',       'online',  1, '12:30', '08:55', '09:13', '09:24', NULL, NULL, 'unpaid', NULL),
-  (1, 0, 'morning',   3,   4, 'no_show',         'counter', 0, '08:40', '08:41', '09:25', NULL,    NULL, NULL, NULL,     NULL),
-  (1, 0, 'morning',   4,   5, 'in_consultation', 'online',  3, '21:05', '09:05', '09:30', NULL,    NULL, NULL, NULL,     NULL),
+  (1, 0, 'morning',   1,   1, 'completed',       'online',  3, '20:15', '08:50', '09:02', '09:12', NULL, NULL, 'paid',   'cash'),
+  (1, 0, 'morning',   2,   2, 'completed',       'online',  3, '22:40', '08:55', '09:13', '09:24', NULL, NULL, 'unpaid', NULL),
+  (1, 0, 'morning',   3,   4, 'no_show',         'counter', 2, '15:00', '08:41', '09:25', NULL,    NULL, NULL, NULL,     NULL),
+  (1, 0, 'morning',   4,   5, 'in_consultation', 'online',  2, '21:05', '09:05', '09:30', NULL,    NULL, NULL, NULL,     NULL),
   (1, 0, 'morning',   5,   6, 'checked_in',      'online',  1, '08:10', '09:20', NULL,    NULL,    NULL, NULL, NULL,     NULL),
-  (1, 0, 'morning',   6,   9, 'checked_in',      'counter', 0, '09:24', '09:25', NULL,    NULL,    NULL, NULL, NULL,     NULL),
-  (1, 0, 'morning',   7,   7, 'booked',          'online',  2, '19:40', NULL,    NULL,    NULL,    NULL, NULL, NULL,     NULL),
-  (1, 0, 'morning',   8,   8, 'cancelled',       'online',  4, '10:00', NULL,    NULL,    NULL,    1, '18:20', NULL,     NULL),
-  (1, 0, 'morning',   9,  10, 'booked',          'counter', 1, '16:45', NULL,    NULL,    NULL,    NULL, NULL, NULL,     NULL),
+  (1, 0, 'morning',   6,   9, 'checked_in',      'counter', 1, '10:00', '09:25', NULL,    NULL,    NULL, NULL, NULL,     NULL),
+  (1, 0, 'morning',   7,   7, 'booked',          'online',  1, '19:40', NULL,    NULL,    NULL,    NULL, NULL, NULL,     NULL),
+  (1, 0, 'morning',   8,   8, 'cancelled',       'online',  1, '20:30', NULL,    NULL,    NULL,    1, '22:10', NULL,     NULL),
+  (1, 0, 'morning',   9,  10, 'booked',          'counter', 1, '20:50', NULL,    NULL,    NULL,    NULL, NULL, NULL,     NULL),
   -- 內科 李淑芬 早診：3 號看診中
   (2, 0, 'morning',   1,   7, 'completed',       'online',  3, '09:10', '08:45', '09:03', '09:15', NULL, NULL, 'unpaid', NULL),
-  (2, 0, 'morning',   2, 11, 'completed',       'counter', 0, '08:50', '08:58', '09:16', '09:28', NULL, NULL, 'paid',   'card'),
+  (2, 0, 'morning',   2, 11, 'completed',       'counter', 3, '10:30', '08:58', '09:16', '09:28', NULL, NULL, 'paid',   'card'),
   (2, 0, 'morning',   3,   8, 'in_consultation', 'online',  2, '22:10', '09:10', '09:29', NULL,    NULL, NULL, NULL,     NULL),
   (2, 0, 'morning',   4,   2, 'checked_in',      'online',  1, '07:55', '09:15', NULL,    NULL,    NULL, NULL, NULL,     NULL),
-  (2, 0, 'morning',   5,   5, 'cancelled',       'online',  5, '20:30', NULL,    NULL,    NULL,    2, '09:00', NULL,     NULL),
+  (2, 0, 'morning',   5,   5, 'cancelled',       'online',  1, '20:30', NULL,    NULL,    NULL,    1, '22:00', NULL,     NULL),
   -- 小兒科 王建宏 早診：沒有看診中，目前叫號停在 2 號
   (3, 0, 'morning',   1, 12, 'completed',       'online',  2, '21:00', '08:52', '09:05', '09:15', NULL, NULL, 'unpaid', NULL),
   (3, 0, 'morning',   2, 13, 'completed',       'counter', 0, '08:55', '08:57', '09:16', '09:27', NULL, NULL, 'paid',   'mobile'),
   (3, 0, 'morning',   3, 14, 'checked_in',      'counter', 0, '09:18', '09:20', NULL,    NULL,    NULL, NULL, NULL,     NULL),
   -- 耳鼻喉科 陳雅婷 早診：2 號看診中
-  (4, 0, 'morning',   1,  3, 'completed',       'online',  1, '19:30', '08:48', '09:04', '09:14', NULL, NULL, 'paid',   'card'),
-  (4, 0, 'morning',   2,  9, 'in_consultation', 'counter', 0, '08:50', '08:52', '09:15', NULL,    NULL, NULL, NULL,     NULL),
+  (4, 0, 'morning',   1,  3, 'completed',       'online',  3, '19:30', '08:48', '09:04', '09:14', NULL, NULL, 'paid',   'card'),
+  (4, 0, 'morning',   2,  9, 'in_consultation', 'counter', 2, '10:20', '08:52', '09:15', NULL,    NULL, NULL, NULL,     NULL),
   (4, 0, 'morning',   3, 13, 'checked_in',      'online',  2, '20:40', '09:08', NULL,    NULL,    NULL, NULL, NULL,     NULL),
-  (4, 0, 'morning',   4, 10, 'booked',          'online',  1, '09:30', NULL,    NULL,    NULL,    NULL, NULL, NULL,     NULL),
+  (4, 0, 'morning',   4, 10, 'booked',          'counter', 1, '09:30', NULL,    NULL,    NULL,    NULL, NULL, NULL,     NULL),
   -- 今天午診、晚診：已預約為主
-  (1, 0, 'afternoon', 1,   1, 'booked',          'online',  1, '21:30', NULL,    NULL,    NULL,    NULL, NULL, NULL,     NULL),
+  (1, 0, 'afternoon', 1,   1, 'booked',          'online',  3, '21:30', NULL,    NULL,    NULL,    NULL, NULL, NULL,     NULL),
   (1, 0, 'afternoon', 2, 11, 'booked',          'online',  2, '08:15', NULL,    NULL,    NULL,    NULL, NULL, NULL,     NULL),
   (1, 0, 'afternoon', 3,   4, 'booked',          'counter', 1, '11:00', NULL,    NULL,    NULL,    NULL, NULL, NULL,     NULL),
-  (1, 0, 'afternoon', 4,   7, 'cancelled',       'online',  3, '19:00', NULL,    NULL,    NULL,    1, '22:40', NULL,     NULL),
+  (1, 0, 'afternoon', 4,   7, 'cancelled',       'online',  1, '19:00', NULL,    NULL,    NULL,    1, '22:40', NULL,     NULL),
   (2, 0, 'afternoon', 1,   6, 'booked',          'online',  2, '12:05', NULL,    NULL,    NULL,    NULL, NULL, NULL,     NULL),
   (2, 0, 'afternoon', 2,  10, 'booked',          'counter', 1, '15:20', NULL,    NULL,    NULL,    NULL, NULL, NULL,     NULL),
   (3, 0, 'afternoon', 1, 13, 'booked',          'online',  1, '20:20', NULL,    NULL,    NULL,    NULL, NULL, NULL,     NULL),
@@ -422,17 +432,17 @@ INSERT INTO demo_today VALUES
   (1, 0, 'evening',   2,   8, 'booked',          'online',  0, '07:45', NULL,    NULL,    NULL,    NULL, NULL, NULL,     NULL),
   (2, 0, 'evening',   1,   9, 'booked',          'counter', 2, '10:10', NULL,    NULL,    NULL,    NULL, NULL, NULL,     NULL),
   -- 未來幾天
-  (1, 1, 'morning',   1,   1, 'booked',          'online',  1, '20:05', NULL,    NULL,    NULL,    NULL, NULL, NULL,     NULL),
+  (1, 1, 'morning',   1,   1, 'booked',          'online',  3, '20:05', NULL,    NULL,    NULL,    NULL, NULL, NULL,     NULL),
   (1, 1, 'morning',   2,   6, 'booked',          'online',  2, '13:30', NULL,    NULL,    NULL,    NULL, NULL, NULL,     NULL),
-  (1, 1, 'morning',   3,  10, 'booked',          'counter', 1, '11:40', NULL,    NULL,    NULL,    NULL, NULL, NULL,     NULL),
-  (3, 1, 'afternoon', 1, 12, 'booked',          'online',  1, '21:10', NULL,    NULL,    NULL,    NULL, NULL, NULL,     NULL),
-  (2, 2, 'afternoon', 1,   2, 'booked',          'online',  2, '19:25', NULL,    NULL,    NULL,    NULL, NULL, NULL,     NULL),
-  (2, 2, 'afternoon', 2,   7, 'booked',          'online',  2, '20:50', NULL,    NULL,    NULL,    NULL, NULL, NULL,     NULL),
+  (1, 1, 'morning',   3,  10, 'booked',          'counter', 2, '16:40', NULL,    NULL,    NULL,    NULL, NULL, NULL,     NULL),
+  (3, 1, 'afternoon', 1, 12, 'booked',          'online',  2, '21:10', NULL,    NULL,    NULL,    NULL, NULL, NULL,     NULL),
+  (2, 2, 'afternoon', 1,   2, 'booked',          'online',  3, '19:25', NULL,    NULL,    NULL,    NULL, NULL, NULL,     NULL),
+  (2, 2, 'afternoon', 2,   7, 'booked',          'online',  3, '20:50', NULL,    NULL,    NULL,    NULL, NULL, NULL,     NULL),
   -- 3 天後內科晚診：管理員昨天 16:00 停診，兩筆掛號已取消
   (2, 3, 'evening',   1,   1, 'cancelled',       'online',  5, '19:15', NULL,    NULL,    NULL,    4, '16:00', NULL,     NULL),
-  (2, 3, 'evening',   2,   7, 'cancelled',       'online',  4, '21:45', NULL,    NULL,    NULL,    4, '16:00', NULL,     NULL),
-  (4, 2, 'morning',   1,  3, 'booked',          'online',  1, '10:15', NULL,    NULL,    NULL,    NULL, NULL, NULL,     NULL),
-  (3, 5, 'morning',   1, 13, 'booked',          'online',  1, '20:00', NULL,    NULL,    NULL,    NULL, NULL, NULL,     NULL);
+  (2, 3, 'evening',   2,   7, 'cancelled',       'online',  5, '21:45', NULL,    NULL,    NULL,    4, '16:00', NULL,     NULL),
+  (4, 2, 'morning',   1,  3, 'booked',          'online',  3, '10:15', NULL,    NULL,    NULL,    NULL, NULL, NULL,     NULL),
+  (3, 5, 'morning',   1, 13, 'booked',          'online',  6, '20:00', NULL,    NULL,    NULL,    NULL, NULL, NULL,     NULL);
 
 INSERT INTO demo_appt
 SELECT s.schedule_id, t.q, t.pid, t.status, t.source,
@@ -459,10 +469,10 @@ ORDER BY s.schedule_date, FIELD(s.session_period, 'morning', 'afternoon', 'eveni
 INSERT INTO medical_records (appt_id, diagnosis, notes, created_at, updated_at)
 SELECT a.appt_id,
        CASE doc.dept_id
-         WHEN 1 THEN ELT(1 + a.appt_id % 5, '急性上呼吸道感染', '高血壓追蹤', '過敏性鼻炎', '緊張型頭痛', '第二型糖尿病追蹤')
-         WHEN 2 THEN ELT(1 + a.appt_id % 5, '急性腸胃炎', '胃食道逆流', '支氣管炎', '消化性潰瘍', '心悸待查')
+         WHEN 1 THEN ELT(1 + a.appt_id % 5, '急性上呼吸道感染', '高血壓追蹤', '過敏性鼻炎', '緊張型頭痛', '腸胃型感冒')
+         WHEN 2 THEN ELT(1 + a.appt_id % 5, '急性腸胃炎', '胃食道逆流', '支氣管炎', '消化性潰瘍', '高血壓追蹤')
          WHEN 3 THEN ELT(1 + a.appt_id % 5, '急性咽喉炎', '病毒性感冒', '急性中耳炎', '過敏性結膜炎', '腸病毒感染')
-         ELSE        ELT(1 + a.appt_id % 5, '過敏性鼻炎', '急性鼻竇炎', '急性中耳炎', '慢性咽喉炎', '耳垢栓塞')
+         ELSE        ELT(1 + a.appt_id % 5, '過敏性鼻炎', '急性鼻竇炎', '急性中耳炎', '慢性咽喉炎', '急性咽喉炎')
        END,
        ELT(1 + a.appt_id % 4, '多喝水、多休息', '飲食清淡，避免辛辣油炸',
            '三天後未改善請回診', NULL),
@@ -473,7 +483,15 @@ JOIN doctors doc ON doc.doctor_id = s.doctor_id
 WHERE a.status = 'completed'
 ORDER BY a.appt_id;
 
--- 每張處方 1～2 種藥（兩種藥的編號差 3，不會重複；只用啟用中的 1～7 號），天數 3～7 天，單價照藥品主檔
+-- 處方依診斷開藥（只用啟用中的 1～7 號）；降血壓藥開 28 天，其他 3～7 天，單價照藥品主檔
+CREATE TEMPORARY TABLE demo_rx (diagnosis VARCHAR(50), medicine_id INT UNSIGNED);
+INSERT INTO demo_rx VALUES
+  ('急性上呼吸道感染', 1), ('急性上呼吸道感染', 2), ('高血壓追蹤', 7), ('過敏性鼻炎', 4), ('緊張型頭痛', 1),
+  ('腸胃型感冒', 6), ('腸胃型感冒', 3), ('急性腸胃炎', 6), ('急性腸胃炎', 3), ('胃食道逆流', 3),
+  ('支氣管炎', 2), ('支氣管炎', 5), ('消化性潰瘍', 3), ('急性咽喉炎', 1), ('急性咽喉炎', 5),
+  ('病毒性感冒', 1), ('病毒性感冒', 2), ('急性中耳炎', 5), ('急性中耳炎', 1), ('過敏性結膜炎', 4),
+  ('腸病毒感染', 1), ('急性鼻竇炎', 5), ('急性鼻竇炎', 4), ('慢性咽喉炎', 2);
+
 INSERT INTO prescriptions (record_id, medicine_id, dosage, days, unit_price)
 SELECT r.record_id, m.medicine_id,
        CASE m.medicine_id
@@ -485,10 +503,11 @@ SELECT r.record_id, m.medicine_id,
          WHEN 6 THEN '腹瀉時服用一錠，每日最多三次'
          ELSE        '每日一次，每次一錠，早餐後'
        END,
-       3 + r.record_id % 5, m.price
+       IF(m.medicine_id = 7, 28, 3 + r.record_id % 5), m.price
 FROM medical_records r
-JOIN medicines m ON m.medicine_id = 1 + r.record_id % 7
-                 OR (r.record_id % 3 <> 0 AND m.medicine_id = 1 + (r.record_id + 3) % 7);
+JOIN demo_rx x ON x.diagnosis = r.diagnosis
+JOIN medicines m ON m.medicine_id = x.medicine_id
+ORDER BY r.record_id, m.medicine_id;
 
 -- 5. 繳費：金額 = 掛號費 150 + Σ unit_price × days ------------------------------------
 INSERT INTO payments (appt_id, amount, method, status, paid_at)
@@ -531,12 +550,23 @@ FROM (
   UNION ALL
   SELECT 13, CONCAT('快輪到您了：', DATE_FORMAT(CURDATE(), '%Y-%m-%d'), ' 家醫科早診目前叫到 4 號，您的號碼是 7 號，請留意叫號。'),
          0, TIMESTAMP(CURDATE(), '09:30')
-  UNION ALL
-  -- 陳小華：兩週前的通知，已讀
-  SELECT 8, CONCAT('快輪到您了：', DATE_FORMAT(CURDATE() - INTERVAL 13 DAY, '%Y-%m-%d'), ' 內科早診目前叫到 3 號，您的號碼是 6 號，請留意叫號。'),
-         1, TIMESTAMP(CURDATE() - INTERVAL 13 DAY, '09:36')
 ) x
 JOIN users u ON u.user_id = x.user_id;
+
+-- 陳小華（病患 2）：最近一次號碼 4 號以後的看診，前 3 號被叫到時發出的叫號通知，已讀
+INSERT INTO notifications (user_id, message, is_read, created_at)
+SELECT 8, CONCAT('快輪到您了：', DATE_FORMAT(s.schedule_date, '%Y-%m-%d'), ' ', dp.name,
+                 ELT(FIELD(s.session_period, 'morning', 'afternoon', 'evening'), '早診', '午診', '晚診'),
+                 '目前叫到 ', b.queue_no, ' 號，您的號碼是 ', a.queue_no, ' 號，請留意叫號。'),
+       1, b.called_at
+FROM appointments a
+JOIN appointments b ON b.schedule_id = a.schedule_id AND b.queue_no + 3 = a.queue_no
+JOIN schedules s ON s.schedule_id = a.schedule_id
+JOIN doctors d ON d.doctor_id = s.doctor_id
+JOIN departments dp ON dp.dept_id = d.dept_id
+WHERE a.patient_id = 2 AND a.status = 'completed' AND b.called_at IS NOT NULL AND s.schedule_date < CURDATE()
+ORDER BY s.schedule_date DESC
+LIMIT 1;
 
 -- 5 天前家醫科早診停診：通知當時被取消的病患（可登入者），已讀
 INSERT INTO notifications (user_id, message, is_read, created_at)
@@ -551,5 +581,6 @@ JOIN users u ON u.user_id = pp.user_id AND u.email IS NOT NULL
 WHERE s.is_active = 0 AND s.schedule_date < CURDATE()
 ORDER BY a.appt_id;
 
+DROP TEMPORARY TABLE demo_rx;
 DROP TEMPORARY TABLE demo_today;
 DROP TEMPORARY TABLE demo_appt;

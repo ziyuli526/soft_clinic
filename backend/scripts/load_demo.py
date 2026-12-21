@@ -52,6 +52,29 @@ def check(cfg, database=None):
         problems += [f"今天沒有 {st} 的掛號" for st in STATUSES if st not in today]
         sources = {r["source"] for r in rows("SELECT DISTINCT source FROM appointments")}
         problems += [f"沒有 {src} 來源的掛號" for src in ("online", "counter") if src not in sources]
+        # 沒有帳號（無法登入）的病患不會有線上掛號
+        for r in rows("SELECT a.appt_id FROM appointments a JOIN patient_profiles p ON p.patient_id = a.patient_id "
+                      "JOIN users u ON u.user_id = p.user_id WHERE a.source = 'online' AND u.password_hash IS NULL"):
+            problems.append(f"掛號 {r['appt_id']} 是線上掛號，但病患沒有帳號")
+        # 掛號不早於病患建檔；號碼依掛號時間遞增；取消不早於掛號
+        for r in rows("SELECT a.appt_id FROM appointments a JOIN patient_profiles p ON p.patient_id = a.patient_id "
+                      "JOIN users u ON u.user_id = p.user_id WHERE a.created_at < u.created_at"):
+            problems.append(f"掛號 {r['appt_id']} 早於病患建檔")
+        for r in rows("SELECT DISTINCT a.schedule_id FROM appointments a JOIN appointments b "
+                      "ON b.schedule_id = a.schedule_id AND a.queue_no < b.queue_no AND a.created_at > b.created_at"):
+            problems.append(f"門診 {r['schedule_id']} 的號碼順序與掛號時間不符")
+        problems += [f"掛號 {r['appt_id']} 取消早於掛號"
+                     for r in rows("SELECT appt_id FROM appointments WHERE cancelled_at < created_at")]
+        # 小兒科只看未滿 18 歲；兒童只看小兒科或耳鼻喉科
+        for r in rows("SELECT a.appt_id, d.dept_id, TIMESTAMPDIFF(YEAR, p.birthday, s.schedule_date) AS age "
+                      "FROM appointments a JOIN schedules s ON s.schedule_id = a.schedule_id "
+                      "JOIN doctors d ON d.doctor_id = s.doctor_id JOIN patient_profiles p ON p.patient_id = a.patient_id "
+                      "WHERE (d.dept_id = 3) <> (TIMESTAMPDIFF(YEAR, p.birthday, s.schedule_date) < 18) AND d.dept_id <> 4"):
+            problems.append(f"掛號 {r['appt_id']}：{r['age']} 歲病患掛科別 {r['dept_id']}")
+        # 降血壓藥只開給高血壓
+        for r in rows("SELECT r.record_id FROM prescriptions pr JOIN medical_records r ON r.record_id = pr.record_id "
+                      "WHERE pr.medicine_id = 7 AND r.diagnosis <> '高血壓追蹤'"):
+            problems.append(f"看診紀錄 {r['record_id']} 不是高血壓卻開降血壓藥")
 
         # 看診中每診最多 1 筆，且 queue_status 等於看診中的號碼
         for r in rows("SELECT a.schedule_id, COUNT(*) AS n, MAX(a.queue_no) AS q, qs.current_no "
