@@ -160,7 +160,7 @@ export function PatientProfilePage() {
       >
         {loading ? (
           <div style={{ textAlign: 'center', padding: '32px 0' }}>
-            <Spin tip="載入個人資料中..." />
+            <Spin tip="載入個人資料中..."><div style={{ minHeight: 80, minWidth: 200 }} /></Spin>
           </div>
         ) : !profile ? (
           <Text type="secondary">尚無可顯示的個人資料</Text>

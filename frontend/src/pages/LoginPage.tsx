@@ -24,7 +24,7 @@ export function LoginPage() {
           justifyContent: 'center',
         }}
       >
-        <Spin size="large" tip="載入中..." />
+        <Spin size="large" tip="載入中..."><div style={{ minHeight: 80, minWidth: 200 }} /></Spin>
       </div>
     );
   }

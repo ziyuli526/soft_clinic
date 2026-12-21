@@ -99,7 +99,7 @@ export function PatientNotificationsPage() {
       >
         {loading ? (
           <div style={{ textAlign: 'center', padding: '32px 0' }}>
-            <Spin tip="載入通知中..." />
+            <Spin tip="載入通知中..."><div style={{ minHeight: 80, minWidth: 200 }} /></Spin>
           </div>
         ) : items.length === 0 ? (
           <Empty description="目前沒有通知" />

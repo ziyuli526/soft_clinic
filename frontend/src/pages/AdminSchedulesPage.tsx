@@ -282,7 +282,7 @@ export function AdminSchedulesPage() {
         confirmLoading={saving}
         okText="儲存"
         cancelText="取消"
-        destroyOnClose
+        destroyOnHidden
       >
         {editing && editing.booked_count > 0 && (
           <Typography.Paragraph type="warning">

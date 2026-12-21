@@ -241,7 +241,7 @@ export function AdminUsersPage() {
         confirmLoading={saving}
         okText="儲存"
         cancelText="取消"
-        destroyOnClose
+        destroyOnHidden
       >
         {editing?.user_id === currentUser?.user_id && (
           <Alert

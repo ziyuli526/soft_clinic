@@ -60,7 +60,7 @@ export function PatientRecordsPage() {
       >
         {loading ? (
           <div style={{ textAlign: 'center', padding: '32px 0' }}>
-            <Spin tip="載入就診紀錄中..." />
+            <Spin tip="載入就診紀錄中..."><div style={{ minHeight: 80, minWidth: 200 }} /></Spin>
           </div>
         ) : errorMessage ? (
           <Alert

@@ -79,7 +79,7 @@ export function PatientHomePage() {
       >
         {loading ? (
           <div style={{ textAlign: 'center', padding: '32px 0' }}>
-            <Spin tip="載入掛號與候診資訊中..." />
+            <Spin tip="載入掛號與候診資訊中..."><div style={{ minHeight: 80, minWidth: 200 }} /></Spin>
           </div>
         ) : errorMessage ? (
           <Alert

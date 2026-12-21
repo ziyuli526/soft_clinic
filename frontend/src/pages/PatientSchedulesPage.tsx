@@ -209,7 +209,7 @@ export function PatientSchedulesPage() {
       >
         {loading ? (
           <div style={{ textAlign: 'center', padding: '32px 0' }}>
-            <Spin tip="查詢門診中..." />
+            <Spin tip="查詢門診中..."><div style={{ minHeight: 80, minWidth: 200 }} /></Spin>
           </div>
         ) : errorMessage ? (
           <Alert

@@ -6,6 +6,7 @@ import {
   Col,
   Empty,
   Modal,
+  Pagination,
   Row,
   Select,
   Space,
@@ -15,7 +16,7 @@ import {
 } from 'antd';
 import { CalendarOutlined, ReloadOutlined } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
-import { cancelAppointment, getMyAppointments } from '../services/clinic';
+import { cancelAppointment, getMyAppointments, getServerNow } from '../services/clinic';
 import { ApiError } from '../types/api';
 import {
   APPT_STATUS_COLORS,
@@ -42,8 +43,12 @@ const STATUS_OPTIONS: Array<{ value: ApptStatus; label: string }> = [
   { value: 'no_show', label: APPT_STATUS_LABELS.no_show },
 ];
 
+const PAGE_SIZE = 10;
+
 export function PatientAppointmentsPage() {
   const navigate = useNavigate();
+  const [page, setPage] = useState(1);
+  const [today, setToday] = useState<string | null>(null);
 
   const [appointments, setAppointments] = useState<PatientAppointment[]>([]);
   const [statusFilter, setStatusFilter] = useState<ApptStatus | undefined>(undefined);
@@ -60,8 +65,10 @@ export function PatientAppointmentsPage() {
     setLoading(true);
     setErrorMessage(null);
     try {
-      const res = await getMyAppointments(status);
+      const [res, now] = await Promise.all([getMyAppointments(status), getServerNow()]);
       setAppointments(res.data);
+      setToday(now.slice(0, 10));
+      setPage(1);
     } catch (error) {
       setErrorMessage(error instanceof ApiError ? error.message : '無法取得掛號紀錄');
       setAppointments([]);
@@ -143,7 +150,7 @@ export function PatientAppointmentsPage() {
       >
         {loading ? (
           <div style={{ textAlign: 'center', padding: '32px 0' }}>
-            <Spin tip="載入掛號紀錄中..." />
+            <Spin tip="載入掛號紀錄中..."><div style={{ minHeight: 80, minWidth: 200 }} /></Spin>
           </div>
         ) : errorMessage ? (
           <Alert
@@ -167,9 +174,11 @@ export function PatientAppointmentsPage() {
             </Button>
           </Empty>
         ) : (
+          <>
           <Row gutter={[12, 12]}>
-            {appointments.map((item) => {
-              const canCancel = item.status === 'booked';
+            {appointments.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).map((item) => {
+              // 門診日前一天 23:59 前才能取消（spec：CANCEL_DEADLINE_PASSED），當天與過去的不顯示取消按鈕
+              const canCancel = item.status === 'booked' && today !== null && item.schedule.schedule_date > today;
               return (
                 <Col xs={24} md={12} key={item.appt_id}>
                   <Card
@@ -213,6 +222,21 @@ export function PatientAppointmentsPage() {
               );
             })}
           </Row>
+          {appointments.length > PAGE_SIZE && (
+            <Pagination
+              style={{ marginTop: 16, textAlign: 'center' }}
+              align="center"
+              current={page}
+              pageSize={PAGE_SIZE}
+              total={appointments.length}
+              onChange={(next) => {
+                setPage(next);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              showSizeChanger={false}
+            />
+          )}
+          </>
         )}
       </Card>
 

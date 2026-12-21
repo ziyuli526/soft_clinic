@@ -148,9 +148,9 @@ export function DoctorRecordModal({ appointment, onClose, onSaved }: DoctorRecor
       onCancel={onClose}
       width={760}
       footer={null}
-      destroyOnClose
+      destroyOnHidden
     >
-      {loading ? <Spin tip="載入病歷與藥品..." /> : (
+      {loading ? <Spin tip="載入病歷與藥品..."><div style={{ minHeight: 80, minWidth: 200 }} /></Spin> : (
         <Space direction="vertical" size="middle" style={{ display: 'flex' }}>
           {error && <Alert type="error" showIcon message={error} />}
 
